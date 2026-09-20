@@ -1,0 +1,66 @@
+name: Deploy
+
+# Deploys with Kamal whenever main changes. The "Run workflow" button
+# (Actions tab -> Deploy) does the same thing by hand.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the current one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      # config/deploy.yml reads this via ENV.fetch("SERVER_IP").
+      # Use the droplet's raw IP, not the Cloudflare-proxied domain.
+      SERVER_IP: ${{ secrets.SERVER_IP }}
+      # .kamal/secrets reads this from the environment.
+      KAMAL_REGISTRY_PASSWORD: ${{ secrets.KAMAL_REGISTRY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Ruby version comes from .ruby-version; installs gems (incl. kamal).
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      # .kamal/secrets does `cat config/master.key`. That file is gitignored,
+      # so recreate it from a secret. It only lives for this job.
+      - name: Write Rails master key
+        env:
+          RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+        run: |
+          umask 077
+          printf '%s' "$RAILS_MASTER_KEY" > config/master.key
+
+      # Kamal connects to the server as `deploy` (config/deploy.yml -> ssh.user).
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: bundle exec kamal deploy
+
+      # A crashed deploy can leave Kamal's lock behind, which blocks every
+      # later deploy. Release it so the next run starts clean.
+      - name: Release deploy lock on failure
+        if: failure()
+        run: bundle exec kamal lock release || true
