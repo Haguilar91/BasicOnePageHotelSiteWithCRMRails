@@ -343,10 +343,10 @@
                 <div class="room-card bg-[var(--color-bg-secondary)] rounded-2xl overflow-hidden shadow-xl <%= 'border-2 border-[var(--color-accent-30)]' if room.badge.present? %> fade-in">
                     <div class="relative h-64 overflow-hidden room-gallery" data-room-gallery data-room-name="<%= room.name %>" data-photos="<%= room_photo_urls.to_json %>">
                         <div class="room-gallery-track flex h-full transition-transform duration-500 ease-out" style="width: <%= room_photo_urls.size * 100 %>%;">
-                          <% room_photo_urls.each do |url| %>
+                          <% room_photo_urls.each_with_index do |url, index| %>
                             <div class="h-full flex-shrink-0" style="width: <%= 100.0 / room_photo_urls.size %>%;">
                               <img src="<%= url %>"
-                                   alt="<%= room.name %>"
+                                   alt="<%= t('gallery.room_photo_alt', room: room.name, number: index + 1) %>"
                                    class="w-full h-full object-cover cursor-zoom-in"
                                    data-room-gallery-open>
                             </div>
@@ -534,7 +534,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 fade-in">
                 <p class="text-[var(--color-accent)] tracking-widest mb-2 uppercase text-sm"><%= editable_content('services_title', 'Nuestros Servicios') %></p>
-                <h2 class="text-4xl md:text-5xl font-serif font-bold"><%= editable_content('services_subtitle', 'Experiencias Extraordinarias') %></h2>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold"><%= editable_content('services_subtitle', t('services.heading')) %></h2>
             </div>
             
             <!-- FIXED: Constrained max-width to 4xl, centered with mx-auto, and reduced to max 2 columns -->

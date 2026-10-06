@@ -43,5 +43,13 @@ module HotelMeson
     # Bilingual site support (see config/locales/es.yml, en.yml).
     config.i18n.available_locales = [ :es, :en ]
     config.i18n.default_locale = :es
+
+    # Serve uploads through Rails at a permanent URL instead of redirecting
+    # to a signed one that expires in minutes. The redirect answers
+    # "private, max-age=300", so Cloudflare never cached a single photo and
+    # every view hit the Pi; the proxy answers "public, immutable" for a
+    # year, so each image is fetched from the Pi about once. It also gives
+    # og:image a URL that still works when a chat app fetches it days later.
+    config.active_storage.resolve_model_to_route = :rails_storage_proxy
   end
 end

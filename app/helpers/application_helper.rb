@@ -9,6 +9,22 @@ module ApplicationHelper
     @_page_contents[key.to_s]&.content.presence || default
   end
 
+  STORAGE_MODELS = [
+    ActiveStorage::Attachment, ActiveStorage::Blob, ActiveStorage::Attached::One,
+    ActiveStorage::VariantWithRecord, ActiveStorage::Variant, ActiveStorage::Preview
+  ].freeze
+
+  # Uploads get the same URL in every locale. ApplicationController's
+  # default_url_options adds `locale` to every route it builds, and on routes
+  # without a locale segment that becomes "?locale=en" — so on /en every
+  # photo had a second URL, a second copy in Cloudflare's cache and a second
+  # trip to the Pi. An image doesn't change with the language around it.
+  def url_for(options = nil)
+    return super unless STORAGE_MODELS.any? { |model| options.is_a?(model) }
+
+    rails_storage_proxy_path(options, locale: nil)
+  end
+
   # Rewrites the current path's locale prefix rather than going through
   # `url_for` — "root" and "home/index" both map to home#index, so
   # `url_for(locale: ...)` can't reliably tell which named route to rebuild

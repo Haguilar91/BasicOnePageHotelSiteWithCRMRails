@@ -60,11 +60,27 @@ class SeoTest < ActionDispatch::IntegrationTest
 
   # --- title and description ---------------------------------------------
 
-  test "the homepage title is the site name alone, without repeating it" do
+  test "the homepage title leads with what people search for, per locale" do
     create_es(PageContent, key: "site_title", content: "Hotel Mesón del Bosque")
 
     get root_path
-    assert_equal "Hotel Mesón del Bosque", title
+    assert_equal I18n.t("seo.home_title", locale: :es), title
+    assert_equal title, meta_property("og:title")
+    assert_equal title, meta_name("twitter:title")
+    # The site name stays the plain name everywhere it names the site.
+    assert_equal "Hotel Mesón del Bosque", meta_property("og:site_name")
+    assert_equal "Hotel Mesón del Bosque", meta_name("application-name")
+
+    get root_path(locale: :en)
+    assert_equal I18n.t("seo.home_title", locale: :en), title
+    assert_equal title, meta_property("og:title")
+  end
+
+  test "the homepage title can be overridden from the admin panel" do
+    create_es(PageContent, key: "home_meta_title", content: "Mesón del Bosque, Querétaro")
+
+    get root_path
+    assert_equal "Mesón del Bosque, Querétaro", title
   end
 
   test "inner pages put their own name in front of the site name" do
@@ -153,6 +169,49 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_equal "Allende Norte 82, Querétaro", data.dig("address", "streetAddress")
     assert_equal "PostalAddress", data.dig("address", "@type")
     assert_includes data["amenityFeature"].map { |f| f["name"] }, "Wi-Fi gratis"
+  end
+
+  test "structured data carries the hotel's facts, with prices taken from the rooms" do
+    create_es(Room, name: "Sencilla", price: "$720")
+    create_es(Room, name: "Doble", price: "Desde $1,200 / noche")
+
+    get root_path
+    data = JSON.parse(json_ld)
+
+    assert_equal "MXN 720 – 1,200", data["priceRange"]
+    assert_equal "76000", data.dig("address", "postalCode")
+    assert_equal "15:00", data["checkinTime"]
+    assert_equal "12:00", data["checkoutTime"]
+    assert_equal true, data["petsAllowed"]
+    # No coordinates entered yet, so no pin rather than a guessed one.
+    assert_not data.key?("geo")
+  end
+
+  test "coordinates appear once both are entered" do
+    create_es(PageContent, key: "geo_latitude", content: "20.5951")
+    create_es(PageContent, key: "geo_longitude", content: "-100.3929")
+
+    get root_path
+    assert_equal({ "@type" => "GeoCoordinates", "latitude" => 20.5951, "longitude" => -100.3929 },
+      JSON.parse(json_ld)["geo"])
+  end
+
+  # --- images ------------------------------------------------------------
+
+  test "uploads get one permanent URL, the same in every locale" do
+    global = PageContent.create!(key: "global")
+    global.logo.attach(io: StringIO.new("png"), filename: "logo.png", content_type: "image/png")
+
+    get root_path(locale: :en)
+    image = meta_property("og:image")
+
+    # Proxied rather than a redirect to a signed URL that expires, so
+    # Cloudflare can cache it and chat apps can still fetch it later.
+    assert_match %r{\Ahttp://www\.example\.com/rails/active_storage/blobs/proxy/}, image
+    assert_no_match(/locale=/, response.body[/[^"]*active_storage[^"]*/])
+
+    get root_path
+    assert_equal image, meta_property("og:image")
   end
 
   test "structured data stays off the pages it does not describe" do

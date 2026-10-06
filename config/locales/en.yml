@@ -22,6 +22,10 @@ en:
     eyebrow: "Discover More"
     heading: "Hotel Gallery"
     tagline: "A look at our spaces: lobby, terrace, gardens, and common areas."
+    room_photo_alt: "%{room} – photo %{number}"
+
+  services:
+    heading: "Hotel Services in Downtown Querétaro"
 
   offers:
     eyebrow: "Promotions"
@@ -83,7 +87,8 @@ en:
 
   seo:
     site_name: "Hotel Mesón del Bosque"
-    default_description: "Boutique hotel in the historic centre of Querétaro. Comfortable rooms, attentive service and the best base for exploring the city. Book by WhatsApp."
+    home_title: "Hotel in Querétaro’s Historic Center with Free Parking | Mesón del Bosque"
+    default_description: "Hotel in Querétaro’s historic center with free on-site parking, Wi-Fi and pet-friendly rooms. 24-hour front desk. Book direct with the hotel on WhatsApp."
     announcements_description: "Current announcements, promotions and special offers at Hotel Mesón del Bosque in Querétaro."
 
   models:

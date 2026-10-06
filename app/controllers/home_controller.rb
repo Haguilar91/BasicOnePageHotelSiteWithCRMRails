@@ -3,6 +3,11 @@ class HomeController < ApplicationController
     # "/", "/es", "/home/index" and "/es/home/index" all land here; the bare
     # root is the one form search engines should keep (see SeoHelper).
     seo_canonical { |options| root_url(**options) }
+    # The whole title, not "<page> · <site name>": this is the result that has
+    # to beat the booking sites when someone searches the hotel's name, so it
+    # leads with what people search for. Overridable per locale in Avo
+    # (Page contents > home_meta_title).
+    @seo_full_title = helpers.page_content("home_meta_title", t("seo.home_title"))
 
     @rooms = Room.with_attached_photos.order(:position, :id)
     @experiences = Experience.order(:position, :id)

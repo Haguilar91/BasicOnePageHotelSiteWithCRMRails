@@ -1,7 +1,7 @@
 class Avo::Resources::PageContent < Avo::BaseResource
   self.title = :title
   self.icon = "heroicons/outline/book-open"
-  self.includes = [ :logo_attachment, :favicon_attachment, :app_icon_attachment, :images_attachments ]
+  self.includes = [ :logo_attachment, :favicon_attachment, :app_icon_attachment, :og_image_attachment, :images_attachments ]
   self.search = {
     query: -> { query.ransack(title_cont: q, key_cont: q, content_cont: q).result(distinct: false) }
   }
@@ -20,6 +20,8 @@ class Avo::Resources::PageContent < Avo::BaseResource
     field :logo, as: :file, is_image: true, help: "Logo principal del sitio (para registro 'global')"
     field :favicon, as: :file, is_image: true, help: "Favicon del sitio (para registro 'global')"
     field :app_icon, as: :file, is_image: true, help: "Icono de aplicación PWA (para registro 'global')"
+    field :og_image, as: :file, is_image: true, name: "Imagen para compartir",
+      help: "Solo aplica al registro 'global'. La foto que aparece al compartir el sitio en WhatsApp, Facebook, etc. y en Google. Usa una foto real de la fachada o el patio, horizontal (idealmente 1200×630); se recorta a ese tamaño. Si está vacía se usa la imagen principal (hero)."
     field :images, as: :files, is_image: true, help: "Imágenes o fotografías adjuntas"
 
     field "Botones de Contacto (CTA)", as: :heading
