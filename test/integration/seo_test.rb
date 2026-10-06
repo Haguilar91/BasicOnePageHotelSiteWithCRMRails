@@ -231,7 +231,7 @@ class SeoTest < ActionDispatch::IntegrationTest
 
   # --- sitemap and robots ------------------------------------------------
 
-  test "the sitemap lists each page once with all of its locales" do
+  test "the sitemap lists every locale of every page as its own entry" do
     announcement = create_announcement
 
     get sitemap_path
@@ -240,14 +240,19 @@ class SeoTest < ActionDispatch::IntegrationTest
 
     doc = Nokogiri::XML(response.body)
     locs = doc.css("url > loc").map(&:text)
-    assert_includes locs, "http://www.example.com/"
-    assert_includes locs, "http://www.example.com/announcements"
-    assert_includes locs, "http://www.example.com/announcements/#{announcement.id}"
+    %W[/ /en /announcements /en/announcements
+       /announcements/#{announcement.id} /en/announcements/#{announcement.id}].each do |path|
+      assert_includes locs, "http://www.example.com#{path}"
+    end
     assert_equal locs.uniq, locs, "no page should be listed twice"
 
-    home = doc.css("url").find { |u| u.at_css("loc").text == "http://www.example.com/" }
-    langs = home.xpath("./*[local-name()='link']").map { |l| l["hreflang"] }
-    assert_equal %w[es en x-default], langs
+    # Both language versions carry the same, complete set of alternates.
+    %w[http://www.example.com/ http://www.example.com/en].each do |loc|
+      entry = doc.css("url").find { |u| u.at_css("loc").text == loc }
+      links = entry.xpath("./*[local-name()='link']").to_h { |l| [ l["hreflang"], l["href"] ] }
+      assert_equal({ "es" => "http://www.example.com/", "en" => "http://www.example.com/en",
+                     "x-default" => "http://www.example.com/" }, links, "for #{loc}")
+    end
   end
 
   test "the sitemap leaves out announcements that are switched off" do

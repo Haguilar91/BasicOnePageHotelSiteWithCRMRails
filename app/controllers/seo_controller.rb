@@ -24,9 +24,10 @@ class SeoController < ApplicationController
 
   private
 
-  # Each entry is one canonical page plus every locale it exists in, so the
-  # sitemap carries the same hreflang information the pages themselves do —
-  # which is what Google recommends for a multilingual site.
+  # One entry per page per locale, each listing every locale the page exists
+  # in — the same hreflang set the pages themselves carry. Google wants every
+  # language version as its own <url>, not just as an alternate of the
+  # Spanish one, or "/en" is only ever discovered second-hand.
   def sitemap_entries
     pages = [
       { builder: ->(options) { root_url(**options) }, changefreq: "weekly", priority: "1.0" },
@@ -42,12 +43,12 @@ class SeoController < ApplicationController
       }
     end
 
-    pages.map do |page|
+    pages.flat_map do |page|
       alternates = I18n.available_locales.to_h do |locale|
         [ locale.to_s, page[:builder].call(host_options.merge(locale: locale_param(locale))) ]
       end
 
-      page.merge(loc: alternates[I18n.default_locale.to_s], alternates: alternates)
+      alternates.values.map { |loc| page.merge(loc: loc, alternates: alternates) }
     end
   end
 
