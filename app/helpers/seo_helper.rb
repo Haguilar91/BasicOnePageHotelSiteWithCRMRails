@@ -242,10 +242,13 @@ module SeoHelper
     { "@type" => "GeoCoordinates", "latitude" => latitude.to_f, "longitude" => longitude.to_f }
   end
 
-  # Only the main line, the one the "Llamar" button dials. The page lists
-  # every number for guests; search engines get one, so they don't guess.
+  # The line the "Llamar" button dials comes first, then every other number
+  # listed in the contact section.
   def hotel_telephones
-    PhoneNumber.dialable(call_phone).presence
+    numbers = [ PhoneNumber.call_line ] + PhoneNumber.listed.to_a
+    dialable = numbers.compact.map(&:dialable).compact_blank.uniq
+    dialable = [ PhoneNumber.dialable(call_phone) ].compact_blank if dialable.empty?
+    dialable.one? ? dialable.first : dialable.presence
   end
 
   # "MXN 720 – 1,200", from the room cards' own prices — so it moves with

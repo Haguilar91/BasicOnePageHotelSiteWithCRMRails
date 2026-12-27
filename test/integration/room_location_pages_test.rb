@@ -100,7 +100,7 @@ class RoomLocationPagesTest < ActionDispatch::IntegrationTest
     assert_includes img["alt"], "Hotel Mesón del Bosque"
   end
 
-  test "every listed number is shown, but the structured data names only the call line" do
+  test "every listed number is shown, and in the structured data, call line first" do
     PhoneNumber.create!(number: "+52 442 111 1111", call_active: true, visible: true)
     PhoneNumber.create!(number: "+52 442 222 2222", whatsapp_active: true, visible: true)
     PhoneNumber.create!(number: "+52 442 333 3333", visible: true)
@@ -112,7 +112,7 @@ class RoomLocationPagesTest < ActionDispatch::IntegrationTest
       end
 
       data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
-      assert_equal "+524421111111", data["telephone"]
+      assert_equal %w[+524421111111 +524422222222 +524423333333], data["telephone"]
     end
   end
 end

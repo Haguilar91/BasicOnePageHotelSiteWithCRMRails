@@ -1,6 +1,6 @@
 <%# Every line marked "Mostrar en la página" (Avo > Teléfonos), shown on the
-    homepage and the location page. The structured data still names only the
-    call line — see SeoHelper#hotel_telephones. %>
+    homepage and the location page. The structured data carries the same
+    numbers — see SeoHelper#hotel_telephones. %>
 <h4 class="font-semibold"><%= listed_phone_numbers.many? ? t("location.phones_label") : t("location.phone_label") %></h4>
                                 <%# Every line the admin marked "Mostrar en la página" (Avo > Teléfonos),
                                     with a badge on whichever one answers WhatsApp or calls. Falls back to
