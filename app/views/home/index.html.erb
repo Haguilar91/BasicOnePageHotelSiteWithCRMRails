@@ -8,188 +8,7 @@
     extra (Tailwind CDN, Google Fonts, Font Awesome, and the page's
     <style> block) is now pushed into the layout's real <head> via
     content_for(:head) instead. %>
-<% content_for :head do %>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--color-bg-primary);
-        }
-        
-        h1, h2, h3, .font-serif {
-            font-family: 'Playfair Display', serif;
-        }
-        
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-        
-        .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .service-card {
-            transition: all 0.3s ease;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .category-card {
-            background: color-mix(in srgb, var(--color-bg-primary) 95%, transparent);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            box-shadow: 0 20px 40px color-mix(in srgb, var(--color-bg-primary) 25%, transparent);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .category-card:hover {
-            transform: translateY(-8px);
-            border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-        }
-
-        .category-card h3 {
-            letter-spacing: 0.02em;
-        }
-        
-        .room-card {
-            transition: all 0.4s ease;
-        }
-        
-        .room-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .room-card img {
-            transition: transform 0.5s ease;
-        }
-        
-        .room-card:hover img {
-            transform: scale(1.1);
-        }
-
-        .room-gallery-nav {
-            transition: opacity 0.2s ease, background-color 0.2s ease;
-        }
-
-        /* Arrows only need a hover reveal on devices that actually hover
-           with a precise pointer (mouse/trackpad). Touch devices can't
-           trigger :hover, so arrows stay visible there and swiping is the
-           primary way to flip images (see room_gallery.js). */
-        @media (hover: hover) and (pointer: fine) {
-            .room-gallery-nav {
-                opacity: 0;
-            }
-
-            .room-gallery:hover .room-gallery-nav,
-            .room-gallery-nav:focus-visible {
-                opacity: 1;
-            }
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 50%, var(--color-accent) 100%);
-            background-size: 200% 200%;
-        }
-
-        @keyframes shine {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes floating {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        <%# Both loop forever and add no task value beyond decoration, so
-            visitors who've asked their OS for reduced motion get none of it
-            — the gradient/position are still fully visible and correct,
-            just static. %>
-        @media (prefers-reduced-motion: no-preference) {
-            .btn-gold {
-                animation: shine 3s ease infinite;
-            }
-
-            .floating {
-                animation: floating 3s ease-in-out infinite;
-            }
-        }
-        
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .nav-link {
-            position: relative;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--color-accent);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* Solid, not translucent. The bar sits over the hero photo, the room
-           images and the gradient sections, and at 95% alpha + blur it took
-           on whatever happened to be scrolling underneath, so its color
-           shifted down the page. bg-secondary is one step off the page
-           background in every theme, which separates the bar without
-           hard-coding a color that would only suit one theme. */
-        .mobile-bottom-nav {
-            background: var(--color-bg-secondary);
-            border-top: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
-            box-shadow: 0 -8px 24px color-mix(in srgb, var(--color-bg-primary) 55%, transparent);
-            padding-bottom: env(safe-area-inset-bottom, 0);
-        }
-
-        .mobile-nav-link.active {
-            color: var(--color-accent);
-            background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 50%, var(--color-accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .testimonial-card {
-            background: linear-gradient(145deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
-        }
-    </style>
-<% end %>
+<%= render "shared/site_head" %>
 
 <div class="bg-[var(--color-bg-primary)] text-[var(--color-text-on-primary)] pb-20 md:pb-0">    
     <!-- Navigation -->
@@ -202,7 +21,7 @@
     <!-- Logo image check... -->
     <% brand_settings = PageContent.find_by(key: 'global') %>
     <% if brand_settings&.logo&.attached? %>
-        <img src="<%= url_for(brand_settings.logo) %>" alt="<%= strip_tags(page_content('site_title', t('seo.site_name'))) %>" class="h-12 w-12 mr-3 rounded-full object-contain border border-[var(--color-accent-30)] shadow-md">
+        <img src="<%= url_for(brand_settings.logo) %>" alt="<%= t('gallery.logo_alt', name: strip_tags(page_content('site_title', t('seo.site_name')))) %>" class="h-12 w-12 mr-3 rounded-full object-contain border border-[var(--color-accent-30)] shadow-md">
     <% else %>
         <i class="fas fa-landmark text-[var(--color-accent)] text-2xl mr-3"></i>
     <% end %>
@@ -273,6 +92,17 @@
 
 <!-- Hero Section -->
   <% hero_bg_url = (@hero_image&.image&.attached?) ? url_for(@hero_image.image.variant(resize_to_limit: [1920, 1080], format: :jpg, saver: { quality: 80 })) : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80' %>
+  <%# Phones get a 800px rendition (a ~4x smaller download) and a normal
+      scrolling background, since `fixed` repaints on every scroll frame. %>
+  <% hero_bg_mobile_url = (@hero_image&.image&.attached?) ? url_for(@hero_image.image.variant(resize_to_limit: [800, 1200], format: :jpg, saver: { quality: 70 })) : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=70' %>
+  <style>
+    @media (max-width: 767px) {
+      #inicio.hero {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('<%= hero_bg_mobile_url %>') !important;
+        background-attachment: scroll !important;
+      }
+    }
+  </style>
   <section id="inicio" 
            class="hero min-h-screen flex items-center justify-center"
            style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('<%= hero_bg_url %>'); background-size: cover; background-position: center; background-attachment: fixed;">
@@ -283,7 +113,7 @@
           <% brand_settings = PageContent.find_by(key: 'global') %>
           <% if brand_settings&.logo&.attached? %>
               <img src="<%= url_for(brand_settings.logo) %>" 
-                   alt="Hotel Mesón del Bosque" 
+                   alt="<%= t('gallery.logo_alt', name: strip_tags(page_content('site_title', t('seo.site_name')))) %>" 
                    class="w-32 h-32 mx-auto mb-6 rounded-full object-contain border-2 border-[var(--color-accent-50)] shadow-2xl">
           <% end %>
 
@@ -339,14 +169,21 @@
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <% (@rooms.presence || Room.order(:position, :id)).each do |room| %>
+                <% room_photos = room.gallery_photos.to_a %>
                 <% room_photo_urls = room.gallery_photos.map { |p| url_for(p.variant(resize_to_limit: [1400, 1400], format: :jpg, saver: { quality: 80 })) }.presence || ["https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"] %>
                 <div class="room-card bg-[var(--color-bg-secondary)] rounded-2xl overflow-hidden shadow-xl <%= 'border-2 border-[var(--color-accent-30)]' if room.badge.present? %> fade-in">
                     <div class="relative h-64 overflow-hidden room-gallery" data-room-gallery data-room-name="<%= room.name %>" data-photos="<%= room_photo_urls.to_json %>">
                         <div class="room-gallery-track flex h-full transition-transform duration-500 ease-out" style="width: <%= room_photo_urls.size * 100 %>%;">
                           <% room_photo_urls.each_with_index do |url, index| %>
                             <div class="h-full flex-shrink-0" style="width: <%= 100.0 / room_photo_urls.size %>%;">
-                              <img src="<%= url %>"
+                              <%# Cards sit below the fold, and a phone only needs the narrow
+                                  rendition of each photo; the 1400px original is kept for the
+                                  zoom modal (data-photos on the gallery). %>
+                              <% photo_attrs = room_photos[index] ? responsive_image_attrs(room_photos[index], sizes: "(min-width: 768px) 33vw, 100vw") : { src: url } %>
+                              <img <%= tag.attributes(photo_attrs) %>
                                    alt="<%= t('gallery.room_photo_alt', room: room.name, number: index + 1) %>"
+                                   width="800" height="600"
+                                   loading="lazy" decoding="async"
                                    class="w-full h-full object-cover cursor-zoom-in"
                                    data-room-gallery-open>
                             </div>
@@ -391,7 +228,7 @@
                         <% end %>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl font-serif font-semibold mb-2"><%= room.name %></h3>
+                        <h3 class="text-2xl font-serif font-semibold mb-2"><%= link_to room.name, room_path(room), class: "hover:text-[var(--color-accent)] transition" %></h3>
                         <p class="text-[var(--color-text-muted)] mb-4"><%= room.description %></p>
                         <% if room.features.present? %>
                           <ul class="text-sm text-[var(--color-text-on-secondary-80)] space-y-2 mb-6">
@@ -400,6 +237,7 @@
                             <% end %>
                           </ul>
                         <% end %>
+                        <%= link_to t("pages.view_room"), room_path(room), class: "block text-center text-sm text-[var(--color-accent)] hover:underline mb-3" %>
                         <% if room.booking_url.present? %>
                           <a href="<%= room.booking_url %>" target="_blank" rel="noopener" class="block text-center <%= room.badge.present? ? 'bg-[var(--color-accent)] text-[var(--color-text-on-accent)] hover:brightness-90 font-semibold' : 'bg-[var(--color-bg-tertiary)] hover:brightness-125' %> py-3 rounded-lg transition">
                               <i class="<%= room.booking_button_icon %> mr-2"></i><%= room.booking_button_label %>
@@ -433,12 +271,14 @@
                 <div class="room-card bg-[var(--color-bg-secondary)] rounded-2xl overflow-hidden shadow-xl <%= 'border-2 border-[var(--color-accent-30)]' if offer_badge.present? %> fade-in">
                     <div class="relative h-64 overflow-hidden">
                         <% if offer_photo.present? %>
-                          <img src="<%= url_for(offer_photo.variant(resize_to_limit: [900, 700], format: :jpg, saver: { quality: 80 })) %>"
+                          <img <%= tag.attributes(responsive_image_attrs(offer_photo, sizes: "(min-width: 768px) 33vw, 100vw")) %>
                                alt="<%= offer.display_title %>"
+                               width="800" height="600" loading="lazy" decoding="async"
                                class="w-full h-full object-cover">
                         <% else %>
                           <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80"
                                alt="<%= offer.display_title %>"
+                               loading="lazy" decoding="async"
                                class="w-full h-full object-cover">
                         <% end %>
                         <% if offer.room_offer? %>
@@ -512,8 +352,9 @@
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" data-hotel-gallery>
                 <% @gallery_photos.each_with_index do |photo, index| %>
                   <div class="relative aspect-square rounded-xl overflow-hidden room-card">
-                      <img src="<%= url_for(photo.photo.variant(resize_to_limit: [1200, 1200], format: :jpg, saver: { quality: 80 })) %>"
-                           alt="<%= photo.caption.presence || t('gallery.heading') %>"
+                      <img <%= tag.attributes(responsive_image_attrs(photo.photo, sizes: "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", src_width: 1200)) %>
+                           width="600" height="600" loading="lazy" decoding="async"
+                           alt="<%= photo.caption.present? ? t('gallery.hotel_photo_alt', caption: photo.caption) : t('gallery.hotel_photo_alt_numbered', number: index + 1) %>"
                            class="w-full h-full object-cover cursor-zoom-in"
                            data-hotel-gallery-open
                            data-index="<%= index %>">
@@ -547,7 +388,7 @@
                       </button>
                     <% end %>
                     <% if exp.icon_image.attached? %>
-                      <img src="<%= url_for(exp.icon_image) %>" alt="<%= exp.title %>" class="w-16 h-16 mx-auto mb-6 object-contain">
+                      <img src="<%= url_for(exp.icon_image) %>" alt="" aria-hidden="true" class="w-16 h-16 mx-auto mb-6 object-contain" width="64" height="64" loading="lazy">
                     <% else %>
                       <i class="fas fa-<%= exp.icon.presence || 'star' %> text-5xl text-[var(--color-accent)] mb-6"></i>
                     <% end %>
@@ -593,9 +434,9 @@
                                 <div class="category-card rounded-3xl overflow-hidden bg-[var(--color-bg-secondary)] shadow-xl fade-in">
                                     <div class="relative h-72 overflow-hidden">
                                         <% if activity.photo.attached? %>
-                                            <img src="<%= url_for(activity.photo.variant(resize_to_limit: [1200, 800], format: :jpg, saver: { quality: 80 })) %>" alt="<%= activity.title %>" class="w-full h-full object-cover">
+                                            <img <%= tag.attributes(responsive_image_attrs(activity.photo, sizes: "(min-width: 768px) 33vw, 100vw")) %> alt="<%= activity.title %>, <%= t('gallery.nearby_alt_suffix') %>" class="w-full h-full object-cover" width="800" height="600" loading="lazy" decoding="async">
                                         <% else %>
-                                            <img src="https://images.unsplash.com/featured/?<%= URI.encode_www_form_component(activity.title) %>&w=1200&q=80" alt="<%= activity.title %>" class="w-full h-full object-cover">
+                                            <img src="https://images.unsplash.com/featured/?<%= URI.encode_www_form_component(activity.title) %>&w=1200&q=80" alt="<%= activity.title %>, <%= t('gallery.nearby_alt_suffix') %>" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                         <% end %>
                                         <% if easy_edit_mode? %>
                                           <button type="button" class="easy-edit-pencil" style="top: 0.75rem; right: 0.75rem;" data-easy-edit-trigger data-easy-edit-resource="local_activity" data-easy-edit-id="<%= activity.id %>" aria-label="Editar actividad">
@@ -650,37 +491,24 @@
                         <div class="flex items-start">
                             <i class="fas fa-phone text-[var(--color-accent)] mt-1 mr-4"></i>
                             <div>
-                                <h4 class="font-semibold"><%= listed_phone_numbers.many? ? t("location.phones_label") : t("location.phone_label") %></h4>
-                                <%# Every line the admin marked "Mostrar en la página" (Avo > Teléfonos),
-                                    with a badge on whichever one answers WhatsApp or calls. Falls back to
-                                    the legacy single `contact_phone` value while that table is empty. %>
-                                <% if listed_phone_numbers.any? %>
-                                    <ul class="space-y-1">
-                                        <% listed_phone_numbers.each do |phone| %>
-                                            <li class="relative inline-flex flex-wrap items-center gap-2 w-full">
-                                                <a href="tel:<%= phone.dialable %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition">
-                                                    <% if phone.label.present? %><span class="text-[var(--color-text-on-primary-80)]"><%= phone.label %>:</span> <% end %><%= phone.number %>
-                                                </a>
-                                                <% if phone.whatsapp_active? %>
-                                                    <span class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide rounded-full px-2 py-0.5 bg-[#25D366]/15 text-[#25D366]">
-                                                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                                                    </span>
-                                                <% end %>
-                                                <% if phone.call_active? %>
-                                                    <span class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide rounded-full px-2 py-0.5 bg-[var(--color-accent-15)] text-[var(--color-accent)]">
-                                                        <i class="fas fa-phone-alt"></i> <%= t("location.call_line_badge") %>
-                                                    </span>
-                                                <% end %>
-                                                <% if easy_edit_mode? %>
-                                                    <button type="button" class="easy-edit-pencil" style="position: static; width: 1.5rem; height: 1.5rem; font-size: 0.65rem;" data-easy-edit-trigger data-easy-edit-resource="phone_number" data-easy-edit-id="<%= phone.id %>" aria-label="Editar teléfono">
-                                                        <i class="fas fa-pen"></i>
-                                                    </button>
-                                                <% end %>
-                                            </li>
+                                <h4 class="font-semibold"><%= t("location.phone_label") %></h4>
+                                <%# One number, everywhere: the line the "Llamar" button dials (Avo >
+                                    Teléfonos > "Línea para llamar"). The same one goes in the page's
+                                    structured data. The WhatsApp line, when it is a different number,
+                                    only powers the chat links. Falls back to `contact_phone` while the
+                                    table is empty. %>
+                                <% main_phone = PhoneNumber.call_line %>
+                                <% if main_phone %>
+                                    <span class="relative inline-flex flex-wrap items-center gap-2">
+                                        <a href="tel:<%= main_phone.dialable %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition"><%= main_phone.number %></a>
+                                        <% if easy_edit_mode? %>
+                                            <button type="button" class="easy-edit-pencil" style="position: static; width: 1.5rem; height: 1.5rem; font-size: 0.65rem;" data-easy-edit-trigger data-easy-edit-resource="phone_number" data-easy-edit-id="<%= main_phone.id %>" aria-label="Editar teléfono">
+                                                <i class="fas fa-pen"></i>
+                                            </button>
                                         <% end %>
-                                    </ul>
+                                    </span>
                                 <% else %>
-                                    <p class="text-[var(--color-text-muted)]"><%= editable_content('contact_phone', '+52 442 212 3456') %></p>
+                                    <p class="text-[var(--color-text-muted)]"><a href="tel:<%= PhoneNumber.dialable(call_phone) %>" class="hover:text-[var(--color-accent)] transition"><%= editable_content('contact_phone', ApplicationHelper::DEFAULT_PHONE) %></a></p>
                                 <% end %>
                             </div>
                         </div>
@@ -692,6 +520,9 @@
                             </div>
                         </div>
                     </div>
+                    <%= link_to location_path, class: "inline-flex items-center mt-6 text-[var(--color-accent)] hover:underline font-semibold" do %>
+                        <i class="fas fa-route mr-2"></i><%= t("pages.view_location") %>
+                    <% end %>
                 </div>
                 <div class="rounded-2xl overflow-hidden shadow-2xl fade-in">
 <iframe 
@@ -771,7 +602,7 @@
                         <% brand_settings = PageContent.find_by(key: 'global') %>
                         <% if brand_settings&.logo&.attached? %>
                             <img src="<%= url_for(brand_settings.logo) %>" 
-                                 alt="Hotel Mesón del Bosque" 
+                                 alt="<%= t('gallery.logo_alt', name: strip_tags(page_content('site_title', t('seo.site_name')))) %>" 
                                  class="h-12 w-12 mr-3 rounded-full object-contain border border-[var(--color-accent-30)] shadow-md">
                         <% else %>
                             <i class="fas fa-landmark text-[var(--color-accent)] text-2xl mr-3"></i>
@@ -793,6 +624,7 @@
                         <% end %>
                         <li><a href="#servicios" class="hover:text-[var(--color-accent)] transition"><%= t("nav.services") %></a></li>
                         <li><a href="#contacto" class="hover:text-[var(--color-accent)] transition"><%= t("nav.contact") %></a></li>
+                        <li><%= link_to t("pages.view_location"), location_path, class: "hover:text-[var(--color-accent)] transition" %></li>
                     </ul>
                 </div>
                 <% social_links = {
@@ -863,132 +695,7 @@
         </div>
     </div>
 
-    <!-- Booking / Check Availability Modal -->
-    <%# wa.me only accepts digits, so strip everything else off the WhatsApp line. %>
-    <% booking_phone_digits = PhoneNumber.digits(whatsapp_phone) %>
-    <% booking_email = page_content('contact_email', 'info@hotelmeson.com') %>
-    <%# Guest fills in their info and stay dates; submitting hands that off as
-        one message to whichever button they pick: WhatsApp (opens a chat to
-        the hotel's number) or Email (opens a mailto to the hotel's stored
-        contact_email). Each button rides the same admin "show CTA button"
-        switch (Avo > Contenidos de página > 'global') that gates the
-        matching button in the CTA section. %>
-    <div class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/70 p-4"
-         data-booking-modal
-         data-phone="<%= booking_phone_digits %>"
-         data-email="<%= booking_email %>"
-         data-email-subject="<%= t('booking.email_subject') %>"
-         data-message-template="<%= t('booking.message_template') %>"
-         data-room-type-any="<%= t('booking.room_type_any') %>"
-         data-room-type-label="<%= t('booking.room_type_label') %>"
-         data-offer-label="<%= t('booking.offer_label') %>"
-         data-contact-not-provided="<%= t('booking.contact_not_provided') %>"
-         data-phone-toggle-label="<%= t('booking.phone_toggle_label') %>"
-         data-phone-toggle-hint="<%= t('booking.phone_toggle_hint') %>"
-         data-phone-toggle-label-whatsapp="<%= t('booking.phone_toggle_label_whatsapp') %>"
-         data-phone-toggle-hint-whatsapp="<%= t('booking.phone_toggle_hint_whatsapp') %>"
-         data-phone-toggle-label-email="<%= t('booking.phone_toggle_label_email') %>"
-         data-phone-toggle-hint-email="<%= t('booking.phone_toggle_hint_email') %>"
-         data-locale="<%= I18n.locale %>">
-        <div class="bg-[var(--color-bg-secondary)] text-[var(--color-text-on-secondary)] rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
-            <button type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[var(--color-text-on-secondary-10)] hover:bg-[var(--color-text-on-secondary-20)] flex items-center justify-center transition" data-booking-modal-close aria-label="<%= t('booking.close') %>">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <h3 class="text-2xl font-serif font-bold mb-1 pr-8"><%= t('booking.title') %></h3>
-            <p class="text-[var(--color-text-muted)] text-sm mb-6"><%= t('booking.subtitle') %></p>
-
-            <form data-booking-form novalidate>
-                <div class="mb-4">
-                    <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" for="booking-guest-name"><%= t('booking.guest_name_label') %></label>
-                    <input type="text" id="booking-guest-name" name="guest_name" required placeholder="<%= t('booking.guest_name_placeholder') %>"
-                           class="w-full rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" for="booking-checkin"><%= t('booking.checkin_label') %></label>
-                        <input type="date" id="booking-checkin" name="checkin" required
-                               class="w-full rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" for="booking-checkout"><%= t('booking.checkout_label') %></label>
-                        <input type="date" id="booking-checkout" name="checkout" required
-                               class="w-full rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" for="booking-guests"><%= t('booking.guests_label') %></label>
-                        <select id="booking-guests" name="guests" required
-                                class="w-full rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                            <% (1..6).each do |n| %>
-                              <option value="<%= n %>" <%= "selected" if n == 2 %>><%= n %></option>
-                            <% end %>
-                            <option value="7+">7+</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" data-booking-room-label for="booking-room-type"><%= t('booking.room_type_label') %></label>
-                        <select id="booking-room-type" name="room_type" data-booking-room-select
-                                class="w-full rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                            <option value=""><%= t('booking.room_type_any') %></option>
-                            <% (@rooms.presence || Room.order(:position, :id)).each do |room| %>
-                              <option value="<%= room.name %>"><%= room.name %></option>
-                            <% end %>
-                        </select>
-                        <%# Shown instead of the select above when the modal was opened from an
-                            Offer card — the guest already picked the offer, so re-asking them to
-                            pick a room from the full list would just lose that context. %>
-                        <div class="hidden rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-accent-40)] px-3 py-2" data-booking-offer-box>
-                            <p class="text-sm font-semibold text-[var(--color-text-on-tertiary)]" data-booking-offer-title></p>
-                            <p class="text-xs text-[var(--color-text-muted)] mt-0.5" data-booking-offer-description></p>
-                        </div>
-                        <input type="hidden" id="booking-offer-context" name="offer_context">
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <label class="flex items-start gap-2 text-sm cursor-pointer select-none">
-                        <input type="checkbox" id="booking-wants-phone-contact"
-                               class="mt-1 rounded border-white/20 bg-[var(--color-bg-tertiary)] text-[var(--color-accent)] focus:ring-[var(--color-accent)]">
-                        <span>
-                            <span class="block text-[var(--color-text-on-secondary)]" data-booking-phone-toggle-label><%= t('booking.phone_toggle_label') %></span>
-                            <span class="block text-xs text-[var(--color-text-muted)]" data-booking-phone-toggle-hint><%= t('booking.phone_toggle_hint') %></span>
-                        </span>
-                    </label>
-
-                    <div class="hidden mt-3" data-booking-phone-fields>
-                        <label class="block text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1" for="booking-contact-phone"><%= t('booking.phone_label') %></label>
-                        <div class="flex gap-2">
-                            <select id="booking-country-code"
-                                    class="rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-2 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                                <% CountryCallingCode.all.each do |country| %>
-                                  <option value="<%= country.dial_code %>" title="<%= country.name %>" <%= "selected" if country.iso2 == "MX" %>><%= country.flag %> <%= country.iso2 %> <%= country.dial_code %></option>
-                                <% end %>
-                            </select>
-                            <input type="tel" id="booking-contact-phone" name="contact_phone" placeholder="<%= t('booking.phone_placeholder') %>"
-                                   class="flex-1 min-w-0 rounded-lg bg-[var(--color-bg-tertiary)] border border-white/10 px-3 py-2 text-[var(--color-text-on-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-booking-send-row>
-                    <% if cta_button_enabled?(:whatsapp) %>
-                      <button type="button" data-booking-send="whatsapp" class="bg-[#25D366] text-white hover:brightness-110 py-3 rounded-full font-bold transition inline-flex items-center justify-center gap-2">
-                          <i class="fa-brands fa-whatsapp"></i> <%= t('booking.submit_whatsapp') %>
-                      </button>
-                    <% end %>
-                    <% if cta_button_enabled?(:email) %>
-                      <button type="button" data-booking-send="email" class="btn-gold text-[var(--color-text-on-accent)] py-3 rounded-full font-bold transition inline-flex items-center justify-center gap-2">
-                          <i class="fas fa-envelope"></i> <%= t('booking.submit_email') %>
-                      </button>
-                    <% end %>
-                </div>
-            </form>
-        </div>
-    </div>
+    <%= render "shared/booking_modal" %>
 
     <script>
         // Smooth scrolling for navigation links

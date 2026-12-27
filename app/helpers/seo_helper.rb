@@ -148,6 +148,42 @@ module SeoHelper
     attachment.variant(resize_to_fill: OG_IMAGE_SIZE, format: :jpg, saver: { quality: 82 })
   end
 
+  # The snippet for a room's own page: its name and copy when it has any,
+  # otherwise a sentence built from the hotel's standing selling points.
+  def room_seo_description(room)
+    copy = strip_tags(room.description.to_s).squish
+    return t("seo.room_description", room: room.name) if copy.blank?
+
+    "#{room.name}. #{copy}"
+  end
+
+  # schema.org/HotelRoom + breadcrumbs for a room's page, tied back to the
+  # hotel so the room is understood as part of it.
+  def room_json_ld(room)
+    amenities = room.features.to_s.split("\n").map(&:strip).compact_blank
+    {
+      "@context" => "https://schema.org",
+      "@graph" => [
+        {
+          "@type" => "HotelRoom",
+          "name" => room.name,
+          "description" => strip_tags(room.description.to_s).squish,
+          "url" => seo_url(I18n.locale),
+          "image" => room.photos.first(3).map { |photo| rails_storage_proxy_url(photo, **seo_host_options, locale: nil) },
+          "amenityFeature" => amenities.map { |name| { "@type" => "LocationFeatureSpecification", "name" => name, "value" => true } },
+          "containedInPlace" => { "@type" => "Hotel", "name" => seo_site_name, "url" => root_url(**seo_host_options.merge(locale: seo_locale_param(I18n.locale))) }
+        }.compact_blank,
+        {
+          "@type" => "BreadcrumbList",
+          "itemListElement" => [
+            { "@type" => "ListItem", "position" => 1, "name" => seo_site_name, "item" => root_url(**seo_host_options.merge(locale: seo_locale_param(I18n.locale))) },
+            { "@type" => "ListItem", "position" => 2, "name" => room.name, "item" => seo_url(I18n.locale) }
+          ]
+        }
+      ]
+    }.to_json
+  end
+
   # schema.org/Hotel. This is what can turn a plain blue link into a result
   # carrying the phone number, address and rating — worth far more for a
   # single-location hotel than for most sites, since "hotel in <city>" is
@@ -206,13 +242,11 @@ module SeoHelper
     { "@type" => "GeoCoordinates", "latitude" => latitude.to_f, "longitude" => longitude.to_f }
   end
 
-  # The line the "Llamar" button dials comes first, then every other number
-  # listed in the contact section.
+  # One number, the same one the "Llamar" button dials and the contact
+  # section shows. Listing several made search engines and guests guess
+  # which to use, and split the calls across lines nobody was tracking.
   def hotel_telephones
-    numbers = [ PhoneNumber.call_line ] + PhoneNumber.listed.to_a
-    dialable = numbers.compact.map(&:dialable).compact_blank.uniq
-    dialable = [ PhoneNumber.dialable(page_content("contact_phone")) ].compact_blank if dialable.empty?
-    dialable.one? ? dialable.first : dialable.presence
+    PhoneNumber.dialable(call_phone).presence
   end
 
   # "MXN 720 – 1,200", from the room cards' own prices — so it moves with

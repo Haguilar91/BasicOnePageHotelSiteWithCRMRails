@@ -1,0 +1,10 @@
+<footer class="bg-[var(--color-bg-primary)] border-t border-white/10 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[var(--color-text-muted)]">
+    <p class="mb-3">
+      <%= link_to seo_site_name, root_path, class: "hover:text-[var(--color-accent)] transition" %> ·
+      <%= link_to t("nav.rooms"), root_path(anchor: "habitaciones"), class: "hover:text-[var(--color-accent)] transition" %> ·
+      <%= link_to t("pages.view_location"), location_path, class: "hover:text-[var(--color-accent)] transition" %>
+    </p>
+    <p>&copy; <%= Date.current.year %> <%= seo_site_name %>. <%= t("footer.rights_reserved") %></p>
+  </div>
+</footer>

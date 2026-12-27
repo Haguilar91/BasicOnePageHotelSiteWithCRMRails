@@ -56,6 +56,13 @@ Rails.application.routes.draw do
     # exposed here.
     resources :announcements, only: [ :index, :show ]
 
+    # One crawlable page per room type and one for the location, each with
+    # its own title, description, canonical and hreflang (see SeoHelper).
+    # Rooms are addressed as /rooms/3-suite-colonial; the slug is cosmetic
+    # and RoomsController redirects any other spelling to the real one.
+    resources :rooms, only: :show
+    get "location", to: "locations#show", as: :location
+
     get "home/index"
     # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
     # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

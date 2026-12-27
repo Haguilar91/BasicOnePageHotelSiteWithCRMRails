@@ -1,0 +1,184 @@
+<%# Fonts, icons and the page CSS shared by the homepage and the pages that
+    hang off it (rooms, location). Pushed into the layout's <head>. %>
+<% content_for :head do %>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--color-bg-primary);
+        }
+        
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card {
+            background: color-mix(in srgb, var(--color-bg-primary) 95%, transparent);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 20px 40px color-mix(in srgb, var(--color-bg-primary) 25%, transparent);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+        }
+
+        .category-card h3 {
+            letter-spacing: 0.02em;
+        }
+        
+        .room-card {
+            transition: all 0.4s ease;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .room-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .room-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .room-gallery-nav {
+            transition: opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Arrows only need a hover reveal on devices that actually hover
+           with a precise pointer (mouse/trackpad). Touch devices can't
+           trigger :hover, so arrows stay visible there and swiping is the
+           primary way to flip images (see room_gallery.js). */
+        @media (hover: hover) and (pointer: fine) {
+            .room-gallery-nav {
+                opacity: 0;
+            }
+
+            .room-gallery:hover .room-gallery-nav,
+            .room-gallery-nav:focus-visible {
+                opacity: 1;
+            }
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 50%, var(--color-accent) 100%);
+            background-size: 200% 200%;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        <%# Both loop forever and add no task value beyond decoration, so
+            visitors who've asked their OS for reduced motion get none of it
+            — the gradient/position are still fully visible and correct,
+            just static. %>
+        @media (prefers-reduced-motion: no-preference) {
+            .btn-gold {
+                animation: shine 3s ease infinite;
+            }
+
+            .floating {
+                animation: floating 3s ease-in-out infinite;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Solid, not translucent. The bar sits over the hero photo, the room
+           images and the gradient sections, and at 95% alpha + blur it took
+           on whatever happened to be scrolling underneath, so its color
+           shifted down the page. bg-secondary is one step off the page
+           background in every theme, which separates the bar without
+           hard-coding a color that would only suit one theme. */
+        .mobile-bottom-nav {
+            background: var(--color-bg-secondary);
+            border-top: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+            box-shadow: 0 -8px 24px color-mix(in srgb, var(--color-bg-primary) 55%, transparent);
+            padding-bottom: env(safe-area-inset-bottom, 0);
+        }
+
+        .mobile-nav-link.active {
+            color: var(--color-accent);
+            background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 50%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+        }
+    </style>
+<% end %>

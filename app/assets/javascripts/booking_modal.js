@@ -201,6 +201,13 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      // Conversions: every sent request is an availability_submit; the ones
+      // that went out through WhatsApp are also a whatsapp_click.
+      if (typeof window.trackEvent === 'function') {
+        window.trackEvent('availability_submit', { method: channel });
+        if (channel === 'whatsapp') window.trackEvent('whatsapp_click', { method: 'booking_form' });
+      }
+
       if (target === '_blank') {
         window.open(url, '_blank', 'noopener');
       } else {

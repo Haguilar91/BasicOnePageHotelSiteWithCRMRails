@@ -22,7 +22,11 @@ es:
     eyebrow: "Conoce Más"
     heading: "Galería del Hotel"
     tagline: "Un vistazo a nuestros espacios: lobby, terraza, jardines y áreas comunes."
-    room_photo_alt: "%{room} – foto %{number}"
+    room_photo_alt: "%{room} en Hotel Mesón del Bosque, Querétaro – foto %{number}"
+    logo_alt: "Logo de %{name}"
+    nearby_alt_suffix: "Querétaro"
+    hotel_photo_alt: "Hotel Mesón del Bosque, Querétaro – %{caption}"
+    hotel_photo_alt_numbered: "Hotel Mesón del Bosque, Querétaro – foto %{number}"
 
   services:
     heading: "Servicios del Hotel en el Centro de Querétaro"
@@ -76,6 +80,20 @@ es:
     email_subject: "Solicitud de Disponibilidad"
     message_template: "¡Hola! Soy {{guestName}}. Me gustaría consultar disponibilidad del {{checkin}} al {{checkout}} para {{guests}} huésped(es), habitación: {{roomType}}. Mi teléfono: {{contact}}."
 
+  pages:
+    breadcrumb_label: "Ruta de navegación"
+    view_room: "Ver habitación"
+    other_rooms: "Otras habitaciones"
+    room_amenities: "Qué incluye"
+    room_cta_title: "Reserva %{room}"
+    room_cta_text: "Consulta disponibilidad directo con el hotel, sin intermediarios."
+    location_heading: "Cómo llegar al Hotel Mesón del Bosque"
+    location_intro: "Estamos en el Centro Histórico de Querétaro, con estacionamiento gratis dentro del hotel."
+    location_map_title: "Mapa del Hotel Mesón del Bosque"
+    view_location: "Ver ubicación y cómo llegar"
+    view_on_maps: "Abrir en Google Maps"
+    our_rooms: "Nuestras habitaciones"
+
   footer:
     quick_links: "Enlaces Rápidos"
     follow_us: "Síguenos"
@@ -90,6 +108,11 @@ es:
     home_title: "Hotel en el Centro Histórico de Querétaro con Estacionamiento Gratis | Mesón del Bosque"
     default_description: "Hotel en el Centro Histórico de Querétaro con estacionamiento gratis dentro del hotel, Wi-Fi y pet friendly. Recepción 24 h. Reserva directo por WhatsApp."
     announcements_description: "Anuncios, promociones y ofertas vigentes del Hotel Mesón del Bosque en Querétaro."
+    room_title: "%{room} en el Centro Histórico de Querétaro | Mesón del Bosque"
+    room_description: "Reserva %{room} en el Hotel Mesón del Bosque, en el Centro Histórico de Querétaro: estacionamiento gratis, Wi-Fi y recepción 24 h. Reserva directo por WhatsApp."
+    location_title: "Ubicación y cómo llegar: hotel en el Centro Histórico de Querétaro | Mesón del Bosque"
+    location_description: "Hotel Mesón del Bosque en %{address}. A pasos de los principales atractivos del Centro Histórico de Querétaro, con estacionamiento gratis. Cómo llegar y teléfono."
+    location_address_fallback: "el Centro Histórico de Querétaro"
 
   models:
     room:

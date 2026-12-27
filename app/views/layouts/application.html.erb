@@ -3,6 +3,8 @@
   <head>
   <%# Production only, so local and test visits stay out of the stats %>
   <%= render "shared/google_tag_manager_head" if Rails.env.production? %>
+  <%# GA4: live domain only, and not for signed-in staff — see ApplicationHelper#analytics_enabled? %>
+  <%= render "shared/google_analytics" if analytics_enabled? %>
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= javascript_include_tag "announcements", "data-turbo-track": "reload", defer: true %>
   <%= javascript_include_tag "room_gallery", "data-turbo-track": "reload", defer: true %>
@@ -127,9 +129,9 @@
 
     <%# schema.org/Hotel — lets a result carry the address, phone and price
         range instead of being a plain blue link. Only on the homepage: it
-        describes the hotel as a whole, and repeating it on every page would
-        just be noise. %>
-    <% if controller_name == "home" %>
+        describes the hotel as a whole, so it sits on the homepage and the
+        location page and nowhere else. %>
+    <% if controller_name.in?(%w[home locations]) %>
       <script type="application/ld+json"><%= raw hotel_json_ld %></script>
     <% end %>
   </head>

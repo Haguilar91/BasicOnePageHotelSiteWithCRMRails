@@ -1,0 +1,98 @@
+<%= render "shared/site_head" %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw room_json_ld(@room) %></script>
+<% end %>
+
+<div class="bg-[var(--color-bg-primary)] text-[var(--color-text-on-primary)] min-h-screen">
+  <%= render "shared/subpage_nav" %>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+    <nav aria-label="<%= t('pages.breadcrumb_label') %>" class="text-sm text-[var(--color-text-muted)] mb-6">
+      <%= link_to seo_site_name, root_path, class: "hover:text-[var(--color-accent)]" %> /
+      <%= link_to t("nav.rooms"), root_path(anchor: "habitaciones"), class: "hover:text-[var(--color-accent)]" %> /
+      <span aria-current="page"><%= @room.name %></span>
+    </nav>
+
+    <header class="mb-8">
+      <% badge = @offer&.display_badge.presence || @room.badge %>
+      <% if badge.present? %>
+        <p class="inline-block bg-[var(--color-accent)] text-[var(--color-text-on-accent)] px-3 py-1 rounded-full text-xs font-bold uppercase mb-3"><%= badge %></p>
+      <% end %>
+      <h1 class="text-4xl md:text-5xl font-serif font-bold"><%= @room.name %></h1>
+      <% if @room.price.present? %>
+        <p class="text-xl text-[var(--color-accent)] font-semibold mt-3">
+          <% if @offer&.discounted_price.present? %>
+            <span class="line-through opacity-60 font-normal text-base mr-2"><%= @room.price %></span><%= @offer.discounted_price %>
+          <% else %>
+            <%= @room.price %>
+          <% end %>
+        </p>
+      <% end %>
+    </header>
+
+    <% photos = @room.photos.to_a %>
+    <% if photos.any? %>
+      <%# The first photo is the page's largest image, so it loads eagerly and
+          at high priority; the rest wait until scrolled to. Phones download
+          the 480–800px renditions. %>
+      <div class="grid grid-cols-2 gap-3 mb-10">
+        <% photos.each_with_index do |photo, index| %>
+          <% first = index.zero? %>
+          <img <%= tag.attributes(responsive_image_attrs(photo, sizes: first ? "(min-width: 1152px) 1100px, 100vw" : "(min-width: 1152px) 540px, 50vw", src_width: first ? 1200 : 800)) %>
+               alt="<%= t('gallery.room_photo_alt', room: @room.name, number: index + 1) %>"
+               width="<%= first ? 1200 : 800 %>" height="<%= first ? 800 : 600 %>"
+               <%= first ? 'fetchpriority="high"'.html_safe : 'loading="lazy"'.html_safe %> decoding="async"
+               class="w-full object-cover rounded-xl <%= first ? 'col-span-2 aspect-[3/2]' : 'aspect-[4/3]' %>">
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <% if @room.description.present? %>
+          <p class="text-lg text-[var(--color-text-on-primary-80)] mb-8"><%= @room.description %></p>
+        <% end %>
+        <% amenities = @room.features.to_s.split("\n").map(&:strip).compact_blank %>
+        <% if amenities.any? %>
+          <h2 class="text-2xl font-serif font-semibold mb-4"><%= t("pages.room_amenities") %></h2>
+          <ul class="text-[var(--color-text-on-secondary-80)] space-y-2 mb-8">
+            <% amenities.each do |amenity| %>
+              <li><i class="fas fa-check text-[var(--color-accent)] mr-2"></i> <%= amenity %></li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+
+      <aside class="bg-[var(--color-bg-secondary)] rounded-2xl p-6 h-fit">
+        <h2 class="text-xl font-serif font-semibold mb-2"><%= t("pages.room_cta_title", room: @room.name) %></h2>
+        <p class="text-[var(--color-text-muted)] mb-5"><%= t("pages.room_cta_text") %></p>
+        <% if @room.booking_url.present? %>
+          <a href="<%= @room.booking_url %>" target="_blank" rel="noopener" class="block text-center bg-[var(--color-accent)] text-[var(--color-text-on-accent)] hover:brightness-90 font-semibold py-3 rounded-lg transition mb-4">
+            <i class="<%= @room.booking_button_icon %> mr-2"></i><%= @room.booking_button_label %>
+          </a>
+        <% else %>
+          <button type="button" data-book-modal-open data-book-room="<%= @room.name %>" class="block w-full text-center bg-[var(--color-accent)] text-[var(--color-text-on-accent)] hover:brightness-90 font-semibold py-3 rounded-lg transition mb-4">
+            <i class="fa-solid fa-calendar-check mr-2"></i><%= @room.booking_button_label %>
+          </button>
+        <% end %>
+        <%= render "shared/contact_buttons", room: @room %>
+      </aside>
+    </div>
+
+    <% if @other_rooms.any? %>
+      <section class="mt-16">
+        <h2 class="text-2xl font-serif font-semibold mb-6"><%= t("pages.other_rooms") %></h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <% @other_rooms.each do |other| %>
+            <li><%= link_to other.name, room_path(other), class: "block bg-[var(--color-bg-secondary)] hover:brightness-110 rounded-xl p-5 font-serif text-lg transition" %></li>
+          <% end %>
+        </ul>
+        <p class="mt-6"><%= link_to t("pages.view_location"), location_path, class: "text-[var(--color-accent)] hover:underline font-semibold" %></p>
+      </section>
+    <% end %>
+  </main>
+
+  <%= render "shared/subpage_footer" %>
+</div>
+
+<%= render "shared/booking_modal" %>

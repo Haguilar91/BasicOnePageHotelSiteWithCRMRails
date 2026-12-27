@@ -31,8 +31,19 @@ class SeoController < ApplicationController
   def sitemap_entries
     pages = [
       { builder: ->(options) { root_url(**options) }, changefreq: "weekly", priority: "1.0" },
+      { builder: ->(options) { location_url(**options) }, changefreq: "monthly", priority: "0.8" },
       { builder: ->(options) { announcements_url(**options) }, changefreq: "weekly", priority: "0.7" }
     ]
+
+    # One page per room type, each in every locale like everything else.
+    pages += Room.order(:position, :id).map do |room|
+      {
+        builder: ->(options) { room_url(room, **options) },
+        changefreq: "monthly",
+        priority: "0.8",
+        lastmod: room.updated_at
+      }
+    end
 
     pages += Announcement.where(active: true).order(:id).map do |announcement|
       {

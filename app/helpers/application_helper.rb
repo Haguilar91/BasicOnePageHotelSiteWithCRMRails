@@ -25,6 +25,26 @@ module ApplicationHelper
     rails_storage_proxy_path(options, locale: nil)
   end
 
+  IMAGE_WIDTHS = [ 480, 800, 1200 ].freeze
+
+  # Attributes for an <img> that lets the browser pick its size: a phone
+  # downloads the 480px JPEG instead of the 1400px one, a desktop gets the
+  # big one. Widths are real (resized by width only, never cropped), so the
+  # `w` descriptors are true. Pass `sizes` as the CSS width the image will
+  # occupy, e.g. "(min-width: 768px) 33vw, 100vw". `src` is the fallback for
+  # anything that ignores srcset, and what scripts reading `img.src` see.
+  def responsive_image_attrs(attachment, sizes:, widths: IMAGE_WIDTHS, src_width: nil, quality: 75)
+    urls = widths.to_h do |width|
+      [ width, url_for(attachment.variant(resize_to_limit: [ width, nil ], format: :jpg, saver: { quality: quality })) ]
+    end
+
+    {
+      src: urls[src_width || widths[widths.size / 2]],
+      srcset: urls.map { |width, url| "#{url} #{width}w" }.join(", "),
+      sizes: sizes
+    }
+  end
+
   # Rewrites the current path's locale prefix rather than going through
   # `url_for` — "root" and "home/index" both map to home#index, so
   # `url_for(locale: ...)` can't reliably tell which named route to rebuild
@@ -42,6 +62,18 @@ module ApplicationHelper
   # overlay disappears immediately if the account is ever demoted mid-session.
   def easy_edit_mode?
     session[:easy_edit].present? && current_user&.admin?
+  end
+
+  # --- Analytics ---------------------------------------------------------
+
+  def ga4_measurement_id = Rails.configuration.x.ga4_measurement_id
+
+  # GA4 loads only on the real public site (production, answering on the
+  # canonical domain — see SeoHelper#canonical_host?), and never for a
+  # signed-in staff member, so the team's own browsing and editing doesn't
+  # inflate the numbers. Staging, previews and local runs never load it.
+  def analytics_enabled?
+    ga4_measurement_id.present? && canonical_host? && !user_signed_in?
   end
 
   # --- Phone lines -------------------------------------------------------

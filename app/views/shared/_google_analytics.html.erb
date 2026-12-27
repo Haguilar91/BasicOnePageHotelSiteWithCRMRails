@@ -1,0 +1,12 @@
+<%# GA4. Rendered only where analytics_enabled? says so: the live domain, for
+    visitors rather than signed-in staff. The conversion events (call_click,
+    whatsapp_click, availability_submit) are sent by analytics.js and
+    booking_modal.js through window.trackEvent. %>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= ga4_measurement_id %>"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '<%= ga4_measurement_id %>');
+</script>
+<%= javascript_include_tag "analytics", defer: true %>

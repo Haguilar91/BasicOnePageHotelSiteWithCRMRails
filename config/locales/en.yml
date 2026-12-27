@@ -22,7 +22,11 @@ en:
     eyebrow: "Discover More"
     heading: "Hotel Gallery"
     tagline: "A look at our spaces: lobby, terrace, gardens, and common areas."
-    room_photo_alt: "%{room} – photo %{number}"
+    room_photo_alt: "%{room} at Hotel Mesón del Bosque, Querétaro – photo %{number}"
+    logo_alt: "%{name} logo"
+    nearby_alt_suffix: "Querétaro"
+    hotel_photo_alt: "Hotel Mesón del Bosque, Querétaro – %{caption}"
+    hotel_photo_alt_numbered: "Hotel Mesón del Bosque, Querétaro – photo %{number}"
 
   services:
     heading: "Hotel Services in Downtown Querétaro"
@@ -76,6 +80,20 @@ en:
     email_subject: "Availability Request"
     message_template: "Hi, I'm {{guestName}}. I'd like to check availability from {{checkin}} to {{checkout}} for {{guests}} guest(s), room: {{roomType}}. My phone: {{contact}}."
 
+  pages:
+    breadcrumb_label: "Breadcrumb"
+    view_room: "View room"
+    other_rooms: "Other rooms"
+    room_amenities: "What’s included"
+    room_cta_title: "Book %{room}"
+    room_cta_text: "Check availability directly with the hotel, no middlemen."
+    location_heading: "How to get to Hotel Mesón del Bosque"
+    location_intro: "We’re in Querétaro’s historic center, with free parking inside the hotel."
+    location_map_title: "Map of Hotel Mesón del Bosque"
+    view_location: "Location and directions"
+    view_on_maps: "Open in Google Maps"
+    our_rooms: "Our rooms"
+
   footer:
     quick_links: "Quick Links"
     follow_us: "Follow Us"
@@ -90,6 +108,11 @@ en:
     home_title: "Hotel in Querétaro’s Historic Center with Free Parking | Mesón del Bosque"
     default_description: "Hotel in Querétaro’s historic center with free on-site parking, Wi-Fi and pet-friendly rooms. 24-hour front desk. Book direct with the hotel on WhatsApp."
     announcements_description: "Current announcements, promotions and special offers at Hotel Mesón del Bosque in Querétaro."
+    room_title: "%{room} in Querétaro’s Historic Center | Mesón del Bosque"
+    room_description: "Book %{room} at Hotel Mesón del Bosque in Querétaro’s historic center: free on-site parking, Wi-Fi and a 24-hour front desk. Book direct on WhatsApp."
+    location_title: "Location and Directions: Hotel in Querétaro’s Historic Center | Mesón del Bosque"
+    location_description: "Hotel Mesón del Bosque at %{address}. Steps from the main sights of Querétaro’s historic center, with free parking. Directions and phone."
+    location_address_fallback: "Querétaro’s historic center"
 
   models:
     room:

@@ -29,6 +29,15 @@ class Room < ApplicationRecord
     button_name.presence || platform_meta[:default_button_name]
   end
 
+  # "3-suite-colonial": the id keeps the URL unambiguous, the slug gives it
+  # words. Built from the default-locale name so a room has the same path in
+  # every language (locale lives in the path prefix, not the slug), and so
+  # editing the English copy never moves a URL search engines already know.
+  def to_param
+    slug = I18n.with_locale(I18n.default_locale) { name }.to_s.parameterize
+    slug.present? ? "#{id}-#{slug}" : id.to_s
+  end
+
   def gallery_photos
     photos
   end
