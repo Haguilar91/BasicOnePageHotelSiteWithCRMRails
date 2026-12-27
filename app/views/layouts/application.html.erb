@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
+  <%# Production only, so local and test visits stay out of the stats %>
+  <%= render "shared/google_tag_manager_head" if Rails.env.production? %>
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= javascript_include_tag "announcements", "data-turbo-track": "reload", defer: true %>
   <%= javascript_include_tag "room_gallery", "data-turbo-track": "reload", defer: true %>
@@ -133,6 +135,7 @@
   </head>
 
   <body>
+    <%= render "shared/google_tag_manager_body" if Rails.env.production? %>
   
     <%# Active announcements, plus any offer flagged to run in the ticker %>
     <% if announcement_ticker_items.any? %>
