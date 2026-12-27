@@ -29,8 +29,7 @@
         <div class="flex items-start">
           <i class="fas fa-phone text-[var(--color-accent)] mt-1 mr-4"></i>
           <div>
-            <h2 class="font-semibold"><%= t("location.phone_label") %></h2>
-            <a href="tel:<%= PhoneNumber.dialable(call_phone) %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition"><%= call_phone %></a>
+            <%= render "shared/phone_list" %>
           </div>
         </div>
         <div class="flex items-start">

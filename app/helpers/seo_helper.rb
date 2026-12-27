@@ -242,9 +242,8 @@ module SeoHelper
     { "@type" => "GeoCoordinates", "latitude" => latitude.to_f, "longitude" => longitude.to_f }
   end
 
-  # One number, the same one the "Llamar" button dials and the contact
-  # section shows. Listing several made search engines and guests guess
-  # which to use, and split the calls across lines nobody was tracking.
+  # Only the main line, the one the "Llamar" button dials. The page lists
+  # every number for guests; search engines get one, so they don't guess.
   def hotel_telephones
     PhoneNumber.dialable(call_phone).presence
   end

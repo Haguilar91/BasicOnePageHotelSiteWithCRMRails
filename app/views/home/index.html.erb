@@ -491,25 +491,7 @@
                         <div class="flex items-start">
                             <i class="fas fa-phone text-[var(--color-accent)] mt-1 mr-4"></i>
                             <div>
-                                <h4 class="font-semibold"><%= t("location.phone_label") %></h4>
-                                <%# One number, everywhere: the line the "Llamar" button dials (Avo >
-                                    Teléfonos > "Línea para llamar"). The same one goes in the page's
-                                    structured data. The WhatsApp line, when it is a different number,
-                                    only powers the chat links. Falls back to `contact_phone` while the
-                                    table is empty. %>
-                                <% main_phone = PhoneNumber.call_line %>
-                                <% if main_phone %>
-                                    <span class="relative inline-flex flex-wrap items-center gap-2">
-                                        <a href="tel:<%= main_phone.dialable %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition"><%= main_phone.number %></a>
-                                        <% if easy_edit_mode? %>
-                                            <button type="button" class="easy-edit-pencil" style="position: static; width: 1.5rem; height: 1.5rem; font-size: 0.65rem;" data-easy-edit-trigger data-easy-edit-resource="phone_number" data-easy-edit-id="<%= main_phone.id %>" aria-label="Editar teléfono">
-                                                <i class="fas fa-pen"></i>
-                                            </button>
-                                        <% end %>
-                                    </span>
-                                <% else %>
-                                    <p class="text-[var(--color-text-muted)]"><a href="tel:<%= PhoneNumber.dialable(call_phone) %>" class="hover:text-[var(--color-accent)] transition"><%= editable_content('contact_phone', ApplicationHelper::DEFAULT_PHONE) %></a></p>
-                                <% end %>
+                                <%= render "shared/phone_list" %>
                             </div>
                         </div>
                         <div class="flex items-start">

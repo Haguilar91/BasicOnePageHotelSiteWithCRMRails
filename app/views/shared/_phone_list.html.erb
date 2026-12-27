@@ -1,0 +1,35 @@
+<%# Every line marked "Mostrar en la página" (Avo > Teléfonos), shown on the
+    homepage and the location page. The structured data still names only the
+    call line — see SeoHelper#hotel_telephones. %>
+<h4 class="font-semibold"><%= listed_phone_numbers.many? ? t("location.phones_label") : t("location.phone_label") %></h4>
+                                <%# Every line the admin marked "Mostrar en la página" (Avo > Teléfonos),
+                                    with a badge on whichever one answers WhatsApp or calls. Falls back to
+                                    the legacy single `contact_phone` value while that table is empty. %>
+                                <% if listed_phone_numbers.any? %>
+                                    <ul class="space-y-1">
+                                        <% listed_phone_numbers.each do |phone| %>
+                                            <li class="relative inline-flex flex-wrap items-center gap-2 w-full">
+                                                <a href="tel:<%= phone.dialable %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition">
+                                                    <% if phone.label.present? %><span class="text-[var(--color-text-on-primary-80)]"><%= phone.label %>:</span> <% end %><%= phone.number %>
+                                                </a>
+                                                <% if phone.whatsapp_active? %>
+                                                    <span class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide rounded-full px-2 py-0.5 bg-[#25D366]/15 text-[#25D366]">
+                                                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                                    </span>
+                                                <% end %>
+                                                <% if phone.call_active? %>
+                                                    <span class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide rounded-full px-2 py-0.5 bg-[var(--color-accent-15)] text-[var(--color-accent)]">
+                                                        <i class="fas fa-phone-alt"></i> <%= t("location.call_line_badge") %>
+                                                    </span>
+                                                <% end %>
+                                                <% if easy_edit_mode? %>
+                                                    <button type="button" class="easy-edit-pencil" style="position: static; width: 1.5rem; height: 1.5rem; font-size: 0.65rem;" data-easy-edit-trigger data-easy-edit-resource="phone_number" data-easy-edit-id="<%= phone.id %>" aria-label="Editar teléfono">
+                                                        <i class="fas fa-pen"></i>
+                                                    </button>
+                                                <% end %>
+                                            </li>
+                                        <% end %>
+                                    </ul>
+                                <% else %>
+                                    <p class="text-[var(--color-text-muted)]"><a href="tel:<%= PhoneNumber.dialable(call_phone) %>" class="hover:text-[var(--color-accent)] transition"><%= editable_content('contact_phone', ApplicationHelper::DEFAULT_PHONE) %></a></p>
+                                <% end %>

@@ -13,6 +13,10 @@ service: hotel_meson
 # disk until a new image could no longer be unpacked.
 retain_containers: 2
 
+# Seconds to wait for a new container to answer /up before giving up. The
+# default 30 was not enough on this small droplet for at least one boot.
+deploy_timeout: 90
+
 # TODO: where the built image gets pushed/pulled from, e.g.
 #   your-docker-hub-user/hotel_meson
 #   ghcr.io/your-github-user/hotel_meson

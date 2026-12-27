@@ -100,16 +100,19 @@ class RoomLocationPagesTest < ActionDispatch::IntegrationTest
     assert_includes img["alt"], "Hotel Mesón del Bosque"
   end
 
-  test "there is a single main phone number on the page and in the structured data" do
+  test "every listed number is shown, but the structured data names only the call line" do
     PhoneNumber.create!(number: "+52 442 111 1111", call_active: true, visible: true)
     PhoneNumber.create!(number: "+52 442 222 2222", whatsapp_active: true, visible: true)
     PhoneNumber.create!(number: "+52 442 333 3333", visible: true)
 
-    get root_path
-    assert_includes response.body, "+52 442 111 1111"
-    assert_not_includes response.body, "442 333 3333"
+    [ root_path, location_path ].each do |path|
+      get path
+      %w[+524421111111 +524422222222 +524423333333].each do |number|
+        assert_select "a[href=?]", "tel:#{number}", { minimum: 1 }, "#{number} on #{path}"
+      end
 
-    data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
-    assert_equal "+524421111111", data["telephone"]
+      data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
+      assert_equal "+524421111111", data["telephone"]
+    end
   end
 end
