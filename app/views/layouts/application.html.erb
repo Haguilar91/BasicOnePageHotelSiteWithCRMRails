@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-  <%# Production only, so local and test visits stay out of the stats %>
-  <%= render "shared/google_tag_manager_head" if Rails.env.production? %>
+  <%# Live site only and not for staff, so other visits stay out of the stats %>
+  <%= render "shared/google_tag_manager_head" if measure_visit? %>
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= javascript_include_tag "announcements", "data-turbo-track": "reload", defer: true %>
   <%= javascript_include_tag "room_gallery", "data-turbo-track": "reload", defer: true %>
@@ -110,12 +110,14 @@
 
     <%= yield :head %>
 
+    <%= render "shared/analytics" if analytics_id %>
+
     <%# Dynamic Favicon & Apple Touch Icon from Avo Database %>
     <% brand_settings = PageContent.find_by(key: 'global') %>
     <% active_favicon = brand_settings&.favicon&.attached? ? brand_settings.favicon : (brand_settings&.logo&.attached? ? brand_settings.logo : nil) %>
     
     <% if active_favicon %>
-      <% favicon_url = url_for(active_favicon) %>
+      <% favicon_url = small_image_url(active_favicon, 180) %>
       <link rel="icon" href="<%= favicon_url %>" type="image/png">
       <link rel="apple-touch-icon" href="<%= favicon_url %>">
     <% else %>
@@ -135,7 +137,7 @@
   </head>
 
   <body>
-    <%= render "shared/google_tag_manager_body" if Rails.env.production? %>
+    <%= render "shared/google_tag_manager_body" if measure_visit? %>
   
     <%# Active announcements, plus any offer flagged to run in the ticker %>
     <% if announcement_ticker_items.any? %>

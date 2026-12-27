@@ -1,0 +1,36 @@
+<%# The photo carousel itself — track, arrows and dots. Goes inside a
+    [data-room-gallery] element (see room_gallery.js). `eager` is for a
+    gallery at the top of its page, whose first photo shouldn't lazy-load. %>
+<% eager = local_assigns.fetch(:eager, false) %>
+<% photos = room.gallery_photos.to_a %>
+<% slides = [ photos.size, 1 ].max %>
+<div class="room-gallery-track flex h-full transition-transform duration-500 ease-out" style="width: <%= slides * 100 %>%;">
+  <% if photos.empty? %>
+    <div class="h-full flex-shrink-0 w-full">
+      <img src="<%= ApplicationHelper::ROOM_PHOTO_PLACEHOLDER %>" loading="lazy" alt="<%= room.name %>" class="w-full h-full object-cover cursor-zoom-in" data-room-gallery-open>
+    </div>
+  <% end %>
+  <% photos.each_with_index do |photo, index| %>
+    <div class="h-full flex-shrink-0" style="width: <%= 100.0 / slides %>%;">
+      <%= responsive_photo photo, alt: room_photo_alt(room, index + 1, slides),
+            sizes: local_assigns.fetch(:sizes, "(min-width: 768px) 33vw, 100vw"),
+            eager: eager && index.zero?,
+            class: "w-full h-full object-cover cursor-zoom-in",
+            data: { room_gallery_open: true } %>
+    </div>
+  <% end %>
+</div>
+
+<% if slides > 1 %>
+  <button type="button" class="room-gallery-nav absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60 transition" data-room-gallery-prev aria-label="<%= t('gallery.previous_photo') %>">
+    <i class="fas fa-chevron-left text-xs"></i>
+  </button>
+  <button type="button" class="room-gallery-nav absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60 transition" data-room-gallery-next aria-label="<%= t('gallery.next_photo') %>">
+    <i class="fas fa-chevron-right text-xs"></i>
+  </button>
+  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10" data-room-gallery-dots>
+    <% slides.times do |i| %>
+      <span class="w-1.5 h-1.5 rounded-full <%= i.zero? ? 'bg-white' : 'bg-white/40' %> room-gallery-dot transition" data-index="<%= i %>"></span>
+    <% end %>
+  </div>
+<% end %>

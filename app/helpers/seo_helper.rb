@@ -174,7 +174,7 @@ module SeoHelper
       }.compact_blank,
       "geo" => hotel_geo,
       "email" => page_content("contact_email"),
-      "telephone" => hotel_telephones,
+      "telephone" => hotel_telephone,
       "priceRange" => page_content("price_range").presence || room_price_range,
       "currenciesAccepted" => "MXN",
       "checkinTime" => page_content("checkin_time", "15:00"),
@@ -193,7 +193,37 @@ module SeoHelper
     data.to_json
   end
 
+  # schema.org/HotelRoom for a room type's page.
+  def room_type_json_ld(type, rooms)
+    {
+      "@context" => "https://schema.org",
+      "@type" => "HotelRoom",
+      "name" => t("room_types.#{type}.name"),
+      "description" => seo_description,
+      "url" => canonical_url,
+      "image" => seo_image_url,
+      "bed" => rooms.filter_map(&:beds).uniq,
+      "occupancy" => { "@type" => "QuantitativeValue", "maxValue" => Room::TYPES.dig(type, :max_guests), "unitCode" => "C62" },
+      "containedInPlace" => {
+        "@type" => "Hotel", "name" => seo_site_name, "url" => hotel_home_url, "telephone" => hotel_telephone
+      }.compact_blank
+    }.compact_blank.to_json
+  end
+
+  def breadcrumb_json_ld(current)
+    crumbs = { t("nav.home") => hotel_home_url, current => canonical_url }
+    {
+      "@context" => "https://schema.org",
+      "@type" => "BreadcrumbList",
+      "itemListElement" => crumbs.map.with_index(1) { |(name, url), position|
+        { "@type" => "ListItem", "position" => position, "name" => name, "item" => url }
+      }
+    }.to_json
+  end
+
   private
+
+  def hotel_home_url = root_url(**seo_host_options, locale: seo_locale_param(I18n.locale))
 
   # Omitted until both are filled in (Page contents > geo_latitude /
   # geo_longitude, copied from the pin in Google Maps): a wrong pin is worse
@@ -206,20 +236,16 @@ module SeoHelper
     { "@type" => "GeoCoordinates", "latitude" => latitude.to_f, "longitude" => longitude.to_f }
   end
 
-  # The line the "Llamar" button dials comes first, then every other number
-  # listed in the contact section.
-  def hotel_telephones
-    numbers = [ PhoneNumber.call_line ] + PhoneNumber.listed.to_a
-    dialable = numbers.compact.map(&:dialable).compact_blank.uniq
-    dialable = [ PhoneNumber.dialable(page_content("contact_phone")) ].compact_blank if dialable.empty?
-    dialable.one? ? dialable.first : dialable.presence
+  # One number, the line the "Llamar" button dials: listings that disagree
+  # about a hotel's phone make Google trust all of them less.
+  def hotel_telephone
+    PhoneNumber.call_line&.dialable.presence || PhoneNumber.dialable(page_content("contact_phone"))
   end
 
   # "MXN 720 – 1,200", from the room cards' own prices — so it moves with
-  # them instead of going stale. Room#price is free text ("$850", "Desde
-  # $720 / noche"), so this takes the first amount in each.
+  # them instead of going stale.
   def room_price_range
-    amounts = Room.all.filter_map { |room| room.price.to_s[/\d[\d,]*(?:\.\d+)?/]&.delete(",")&.to_f }
+    amounts = Room.all.filter_map(&:price_amount)
     return nil if amounts.empty?
 
     low, high = amounts.minmax.map { |amount| number_with_delimiter(amount.round, delimiter: ",") }

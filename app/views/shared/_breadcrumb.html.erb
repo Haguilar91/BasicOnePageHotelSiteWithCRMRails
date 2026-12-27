@@ -1,0 +1,5 @@
+<nav aria-label="<%= t('breadcrumb.label') %>" class="text-sm text-[var(--color-text-muted)] mb-6">
+  <%= link_to t("nav.home"), root_path, class: "hover:text-[var(--color-accent)]" %>
+  <span class="mx-2">/</span>
+  <span aria-current="page"><%= current %></span>
+</nav>

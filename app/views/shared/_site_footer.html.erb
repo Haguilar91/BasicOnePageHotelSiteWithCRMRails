@@ -1,0 +1,62 @@
+<!-- Footer -->
+    <footer class="bg-[var(--color-bg-primary)] border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Brand / Logo Column -->
+                <div>
+                    <a href="<%= section_href("inicio") %>" class="flex items-center mb-4 inline-flex">
+                        <% if site_logo %>
+                            <img loading="lazy" src="<%= site_logo_url %>" width="48" height="48" 
+                                 alt="Hotel Mesón del Bosque" 
+                                 class="h-12 w-12 mr-3 rounded-full object-contain border border-[var(--color-accent-30)] shadow-md">
+                        <% else %>
+                            <i class="fas fa-landmark text-[var(--color-accent)] text-2xl mr-3"></i>
+                        <% end %>
+                        <span class="font-serif text-xl font-bold">Hotel Mesón <span class="gradient-text">del Bosque</span></span>
+                    </a>
+                    <p class="text-[var(--color-text-muted)]">
+                        <%= page_content('home_hero_subtitle', 'Su mejor descanso en Querétaro, Qro.') %>
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4"><%= t("footer.quick_links") %></h4>
+                    <ul class="space-y-2 text-[var(--color-text-muted)]">
+                        <li><a href="<%= section_href("inicio") %>" class="hover:text-[var(--color-accent)] transition"><%= t("nav.home") %></a></li>
+                        <li><a href="<%= section_href("habitaciones") %>" class="hover:text-[var(--color-accent)] transition"><%= t("nav.rooms") %></a></li>
+                        <% if @gallery_photos.present? %>
+                          <li><a href="<%= section_href("galeria") %>" class="hover:text-[var(--color-accent)] transition"><%= t("gallery.nav_label") %></a></li>
+                        <% end %>
+                        <li><a href="<%= section_href("servicios") %>" class="hover:text-[var(--color-accent)] transition"><%= t("nav.services") %></a></li>
+                        <li><a href="<%= section_href("contacto") %>" class="hover:text-[var(--color-accent)] transition"><%= t("nav.contact") %></a></li>
+                        <% Room.published_types.each do |type| %>
+                          <li><%= link_to t("room_types.#{type}.name"), room_type_path(Room::TYPES.dig(type, :slug)), class: "hover:text-[var(--color-accent)] transition" %></li>
+                        <% end %>
+                        <li><%= link_to t("location_page.link"), location_path, class: "hover:text-[var(--color-accent)] transition" %></li>
+                    </ul>
+                </div>
+                <% social_links = {
+                     "facebook-f" => page_content('social_facebook'),
+                     "instagram" => page_content('social_instagram'),
+                     "twitter" => page_content('social_twitter'),
+                     "tiktok" => page_content('social_tiktok')
+                   }.select { |_, url| url.present? } %>
+                <% if social_links.present? %>
+                <div>
+                    <h4 class="font-semibold mb-4"><%= t("footer.follow_us") %></h4>
+                    <div class="flex space-x-4">
+                        <% social_links.each do |icon, url| %>
+                          <a href="<%= url %>" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center hover:bg-[var(--color-accent)] hover:text-[var(--color-text-on-accent)] transition">
+                              <i class="fab fa-<%= icon %>"></i>
+                          </a>
+                        <% end %>
+                    </div>
+                </div>
+                <% end %>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-8 text-center text-[var(--color-text-muted)]">
+                <p>&copy; <%= Date.current.year %> <%= strip_tags(page_content('home_hero_title', 'Hotel Mesón del Bosque')) %>. <%= t("footer.rights_reserved") %></p>
+            </div>
+        </div>
+    </footer>

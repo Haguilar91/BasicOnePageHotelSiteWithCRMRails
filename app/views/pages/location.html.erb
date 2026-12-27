@@ -1,0 +1,57 @@
+<% content_for :title, t("location_page.title") %>
+<%= render "shared/site_styles" %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw breadcrumb_json_ld(t("location_page.name")) %></script>
+<% end %>
+<% address = page_content("address_line", "Calle Ignacio Allende Norte 82, Centro Histórico") %>
+
+<div class="bg-[var(--color-bg-primary)] text-[var(--color-text-on-primary)] pb-20 md:pb-0 min-h-screen">
+  <%= render "shared/site_nav" %>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+    <%= render "shared/breadcrumb", current: t("location_page.name") %>
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= t("location_page.heading") %></h1>
+    <p class="text-lg text-[var(--color-text-on-primary-80)] max-w-3xl mb-10"><%= t("location_page.intro") %></p>
+
+    <div class="grid lg:grid-cols-2 gap-10 mb-16">
+      <div>
+        <h2 class="text-2xl font-semibold mb-2"><%= t("location.address_label") %></h2>
+        <p class="text-[var(--color-text-muted)] mb-6"><%= address %></p>
+        <h2 class="text-2xl font-semibold mb-2"><%= t("location.phone_label") %></h2>
+        <p class="mb-6"><a href="tel:<%= PhoneNumber.dialable(call_phone) %>" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)]"><%= call_phone %></a></p>
+        <button type="button" data-book-modal-open class="btn-gold text-[var(--color-text-on-accent)] px-8 py-3 rounded-full font-semibold"><%= t("rooms.check_availability") %></button>
+      </div>
+      <iframe title="<%= t('location_page.map_title') %>" loading="lazy" width="100%" height="360" style="border:0;" allowfullscreen class="rounded-2xl"
+              src="<%= page_content('map_iframe_url', 'https://maps.google.com/maps?q=Calle+Ignacio+Allende+Norte+82,+Centro+Historico,+Queretaro,+Mexico&z=16&output=embed') %>"></iframe>
+    </div>
+
+    <h2 class="text-3xl font-bold mb-4"><%= t("location_page.walking_heading") %></h2>
+    <p class="text-[var(--color-text-on-primary-80)] mb-6"><%= t("location_page.walking_note") %></p>
+    <div class="grid sm:grid-cols-2 gap-6 mb-16">
+      <% @landmarks.each do |landmark| %>
+        <section class="bg-[var(--color-bg-secondary)] text-[var(--color-text-on-secondary)] rounded-2xl p-6">
+          <h3 class="text-xl font-semibold mb-1"><%= t("landmarks.#{landmark.key}.name") %></h3>
+          <p class="text-[var(--color-accent)] font-semibold mb-2"><%= t("location_page.walk", minutes: landmark.minutes, distance: landmark_distance(landmark)) %></p>
+          <p class="text-[var(--color-text-muted)] mb-4"><%= t("landmarks.#{landmark.key}.description") %></p>
+          <%= link_to t("location_page.directions"), landmark.directions_url(address), target: "_blank", rel: "noopener", class: "text-sm text-[var(--color-accent)] hover:underline" %>
+        </section>
+      <% end %>
+    </div>
+
+    <h2 id="estacionamiento" class="text-3xl font-bold mb-4"><%= t("location_page.parking_heading") %></h2>
+    <p class="text-[var(--color-text-on-primary-80)] max-w-3xl mb-12"><%= t("location_page.parking_text") %></p>
+
+    <% if Room.published_types.any? %>
+      <h2 class="text-3xl font-bold mb-4"><%= t("nav.rooms") %></h2>
+      <ul class="flex flex-wrap gap-4">
+        <% Room.published_types.each do |type| %>
+          <li><%= link_to t("room_types.#{type}.name"), room_type_path(Room::TYPES.dig(type, :slug)), class: "inline-block rounded-full border border-[var(--color-accent-40)] px-5 py-2 hover:text-[var(--color-accent)] transition" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </main>
+
+  <%= render "shared/site_footer" %>
+  <%= render "shared/booking_modal" %>
+</div>

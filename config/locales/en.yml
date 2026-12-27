@@ -22,7 +22,10 @@ en:
     eyebrow: "Discover More"
     heading: "Hotel Gallery"
     tagline: "A look at our spaces: lobby, terrace, gardens, and common areas."
-    room_photo_alt: "%{room} – photo %{number}"
+    room_photo_alt: "%{room} at a hotel in Querétaro’s historic center"
+    with_beds: "with %{beds}"
+    photo_position: "photo %{number} of %{total}"
+    hotel_photo_alt: "%{caption} – Hotel Mesón del Bosque, Querétaro historic center"
 
   services:
     heading: "Hotel Services in Downtown Querétaro"
@@ -35,6 +38,10 @@ en:
   activities:
     eyebrow: "Activities"
     google_maps_button: "View on Google Maps"
+    photo_alt:
+      restaurants: "%{title}, restaurant in Querétaro"
+      points_of_interest: "%{title}, place to visit in Querétaro"
+      tours: "%{title}, tour in Querétaro"
     empty_state: "No items available in this category yet. Add activities in Avo."
 
   location:
@@ -75,6 +82,72 @@ en:
     close: "Close"
     email_subject: "Availability Request"
     message_template: "Hi, I'm {{guestName}}. I'd like to check availability from {{checkin}} to {{checkout}} for {{guests}} guest(s), room: {{roomType}}. My phone: {{contact}}."
+
+  breadcrumb:
+    label: "Breadcrumb"
+
+  rooms:
+    details_link:
+      single: "See single rooms"
+      double: "See double rooms"
+      family: "See family rooms"
+    capacity: "Up to %{count} guests"
+    free_parking: "Free parking"
+    pets_welcome: "Pets allowed"
+    per_night: "per night"
+    check_availability: "Check availability"
+    other_types: "Other rooms"
+    location_heading: "In the historic center, with free parking"
+    location_text: "The hotel is at Allende Norte 82, about a 7-minute walk from the Teatro de la República. Leave your car in the hotel's own parking, free of charge, and see downtown on foot."
+
+  room_types:
+    single:
+      name: "Single room"
+      title: "Single Room in Downtown Querétaro"
+      heading: "Single room in Querétaro’s historic center"
+      intro: "With one double bed for 1 or 2 people, this is the most affordable choice for solo travelers and couples, on business or on vacation."
+      description: "Single room for 1 or 2 guests in downtown Querétaro. Private bathroom, Wi-Fi and free parking. See prices and photos."
+    double:
+      name: "Double room"
+      title: "Double Room in Downtown Querétaro"
+      heading: "Double room in Querétaro’s historic center"
+      intro: "With two double beds for 2, 3 or 4 people, it suits friends, couples traveling together and small families. The price depends on how many of you are staying."
+      description: "Double room with two beds for 2 to 4 guests in downtown Querétaro. Wi-Fi, pets allowed and free parking. See prices and photos."
+    family:
+      name: "Family room"
+      title: "Family Room in Downtown Querétaro"
+      heading: "Family room in Querétaro’s historic center"
+      intro: "Sleeps 5 or 6 people in one room, so your family or group doesn't have to split up."
+      description: "Family room for 5 or 6 guests in downtown Querétaro, with Wi-Fi and free parking. See prices and photos."
+
+  location_page:
+    name: "Location"
+    link: "Location, parking and what's nearby"
+    title: "Location and Parking in Downtown Querétaro"
+    heading: "Hotel in downtown Querétaro, with parking"
+    intro: "We are on Allende Norte street, in the historic center. The Teatro de la República, Jardín Zenea and Plaza de Armas are all less than 15 minutes away on foot."
+    description: "Hotel with free parking in downtown Querétaro. On foot: Teatro de la República, 7 min; Plaza de Armas, 13 min; the Aqueduct, 28 min."
+    map_title: "Hotel map"
+    walking_heading: "How far it is on foot"
+    walking_note: "Approximate times from the hotel's front door."
+    walk: "%{minutes} min walk (%{distance})"
+    directions: "See the route on Google Maps"
+    parking_heading: "Free parking inside the hotel"
+    parking_text: "Parking is for guests, inside the hotel grounds and open 24 hours, at no extra cost. You can leave your car there and get around downtown on foot."
+
+  landmarks:
+    teatro_republica:
+      name: "Teatro de la República"
+      description: "The theater where Mexico's 1917 Constitution was proclaimed."
+    jardin_zenea:
+      name: "Jardín Zenea"
+      description: "Downtown's main square, next to the church of San Francisco."
+    plaza_armas:
+      name: "Plaza de Armas"
+      description: "A colonial square with cafés and restaurants, facing the state government palace."
+    acueducto:
+      name: "Querétaro Aqueduct"
+      description: "The 74 arches from the 18th century that symbolize the city. The walk is to the Mirador de los Arcos viewpoint."
 
   footer:
     quick_links: "Quick Links"

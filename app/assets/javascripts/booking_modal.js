@@ -207,6 +207,9 @@ document.addEventListener('DOMContentLoaded', function () {
         window.location.href = url;
       }
 
+      // Counted as a conversion by analytics.js.
+      document.dispatchEvent(new CustomEvent('booking:submitted', { detail: { channel } }));
+
       closeModal();
       form.reset();
       updatePhoneVisibility();

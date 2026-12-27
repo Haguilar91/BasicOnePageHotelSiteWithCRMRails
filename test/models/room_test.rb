@@ -61,4 +61,12 @@ class RoomTest < ActiveSupport::TestCase
     room = create_es(Room, name: "Habitación Doble")
     Mobility.with_locale(:en) { assert_equal "Habitación Doble", room.reload.name }
   end
+
+  test "the room type is worked out from the Spanish name unless one is chosen" do
+    assert_equal "single", create_es(Room, name: "Habitación sencilla 1 y 2 personas").room_type
+    assert_equal "double", create_es(Room, name: "Habitación Doble").room_type
+    assert_equal "family", create_es(Room, name: "Habitación Familiar 5 personas").room_type
+    assert_equal "family", create_es(Room, name: "Habitación Doble", room_type: "family").room_type
+    assert_nil create_es(Room, name: "Suite Colonial").room_type
+  end
 end

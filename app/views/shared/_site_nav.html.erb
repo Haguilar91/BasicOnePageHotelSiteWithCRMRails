@@ -1,0 +1,77 @@
+    <!-- Navigation -->
+<nav class="fixed <%= announcement_ticker_items.any? ? 'top-10' : 'top-0' %> w-full z-50 bg-[var(--color-bg-primary-90)] backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            
+            <!-- Brand / Logo Section -->
+<a href="<%= section_href("inicio") %>" class="flex items-center inline-flex">
+    <!-- Logo image check... -->
+    <% if site_logo %>
+        <img src="<%= site_logo_url %>" width="48" height="48" alt="<%= strip_tags(page_content('site_title', t('seo.site_name'))) %>" class="h-12 w-12 mr-3 rounded-full object-contain border border-[var(--color-accent-30)] shadow-md">
+    <% else %>
+        <i class="fas fa-landmark text-[var(--color-accent)] text-2xl mr-3"></i>
+    <% end %>
+    
+    <!-- Dynamic Brand Name from Avo -->
+    <span class="font-serif text-xl font-bold">
+        <%= page_content('home_hero_title', 'Hotel Boutique') %>
+    </span>
+</a>
+            <div class="hidden lg:flex items-center space-x-5 text-sm">
+                <a href="<%= section_href("inicio") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.home") %></a>
+                <a href="<%= section_href("habitaciones") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.rooms") %></a>
+                <% if @offers.present? %>
+                  <a href="<%= section_href("ofertas") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.offers") %></a>
+                <% end %>
+                <% if @gallery_photos.present? %>
+                  <a href="<%= section_href("galeria") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("gallery.nav_label") %></a>
+                <% end %>
+                <a href="<%= section_href("servicios") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.services") %></a>
+                <a href="<%= section_href("que-hacer") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.activities") %></a>
+                <a href="<%= section_href("contacto") %>" class="nav-link text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)] transition"><%= t("nav.contact") %></a>
+                <div class="flex items-center space-x-2 pl-2 border-l border-white/10">
+                    <%= link_to t("language_switcher.es"), switch_locale_path("es"), class: "transition #{I18n.locale == :es ? 'text-[var(--color-accent)] font-bold' : 'text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)]'}" %>
+                    <span class="text-[var(--color-text-on-primary-80)]">/</span>
+                    <%= link_to t("language_switcher.en"), switch_locale_path("en"), class: "transition #{I18n.locale == :en ? 'text-[var(--color-accent)] font-bold' : 'text-[var(--color-text-on-primary-80)] hover:text-[var(--color-text-on-primary)]'}" %>
+                </div>
+            </div>
+            <button type="button" data-book-modal-open class="btn-gold text-[var(--color-text-on-accent)] px-6 py-2 rounded-full font-semibold hover:shadow-lg hover:shadow-[var(--color-accent-50)] transition">
+                <%= t("nav.book_now") %>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-50">
+    <div class="grid grid-cols-7">
+        <a href="<%= section_href("inicio") %>" class="mobile-nav-link flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" data-mobile-nav="inicio">
+            <i class="fas fa-home text-lg mb-1"></i>
+            <span class="text-[10px]"><%= t("nav.home") %></span>
+        </a>
+        <a href="<%= section_href("habitaciones") %>" class="mobile-nav-link flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" data-mobile-nav="habitaciones">
+            <i class="fas fa-bed text-lg mb-1"></i>
+            <span class="text-[10px]"><%= t("nav.rooms_short") %></span>
+        </a>
+        <a href="<%= section_href("servicios") %>" class="mobile-nav-link flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" data-mobile-nav="servicios">
+            <i class="fas fa-concierge-bell text-lg mb-1"></i>
+            <span class="text-[10px]"><%= t("nav.services") %></span>
+        </a>
+        <a href="<%= section_href("que-hacer") %>" class="mobile-nav-link flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" data-mobile-nav="que-hacer">
+        <i class="fas fa-map-marked-alt text-lg mb-1"></i>
+        <span class="text-[10px]"><%= t("nav.activities_short") %></span>
+       </a>
+        <a href="<%= section_href("contacto") %>" class="mobile-nav-link flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" data-mobile-nav="contacto">
+            <i class="fas fa-map-marker-alt text-lg mb-1"></i>
+            <span class="text-[10px]"><%= t("nav.contact") %></span>
+        </a>
+        <button type="button" data-book-modal-open class="mobile-nav-link flex flex-col items-center justify-center py-2  text-[var(--color-text-muted)] transition" data-mobile-nav="reservar">
+            <i class="fas fa-calendar-check text-lg mb-1"></i>
+            <span class="text-[10px] font-semibold"><%= t("nav.book") %></span>
+        </button>
+        <%= link_to switch_locale_path(I18n.locale == :es ? "en" : "es"), class: "flex flex-col items-center justify-center py-2 text-[var(--color-text-muted)] transition" do %>
+            <i class="fas fa-globe text-lg mb-1"></i>
+            <span class="text-[10px]"><%= I18n.locale == :es ? t("language_switcher.en") : t("language_switcher.es") %></span>
+        <% end %>
+    </div>
+</nav>

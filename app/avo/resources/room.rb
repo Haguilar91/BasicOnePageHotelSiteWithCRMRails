@@ -9,6 +9,9 @@ class Avo::Resources::Room < Avo::BaseResource
   def fields
     field :id, as: :id, readonly: true
     field :name, as: :text, required: true, help: "Nombre o categoría de la habitación (ej: Habitación Standard, Habitación Deluxe)"
+    field :room_type, as: :select, name: "Tipo de habitación",
+      options: Room::TYPES.to_h { |key, meta| [ meta[:label], key ] }, include_blank: true,
+      help: "Decide en qué página aparece (/habitaciones/sencilla, doble o familiar). Si se deja vacío se deduce del nombre."
     field :price, as: :text, help: "Precio por noche (ej: Desde $150)"
     field :badge, as: :text, help: "Etiqueta opcional destacada (ej: POPULAR, OFERTA, VIP)"
     field :description, as: :textarea, show_on: :all, help: "Descripción detallada de la habitación"

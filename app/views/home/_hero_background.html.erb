@@ -1,0 +1,24 @@
+<%# The hero photo is the largest thing on screen when the page opens, so it is
+    preloaded, and phones get their own smaller file instead of the 1920px one.
+    Set by id because application.css has a `.hero` rule that loads later. %>
+<% if @hero_image&.image&.attached? && @hero_image.image.variable? %>
+  <% large = url_for(@hero_image.image.variant(resize_to_limit: [ 1920, 1080 ], format: :webp, saver: { quality: 80 })) %>
+  <% small = url_for(@hero_image.image.variant(resize_to_limit: [ 1080, 1080 ], format: :webp, saver: { quality: 72 })) %>
+<% else %>
+  <% large = "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80" %>
+  <% small = "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1080&q=70" %>
+<% end %>
+<% content_for :head do %>
+  <link rel="preload" as="image" href="<%= small %>" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="<%= large %>" media="(min-width: 768px)" fetchpriority="high">
+  <style>
+    #inicio {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('<%= raw small %>') center / cover;
+    }
+    @media (min-width: 768px) {
+      #inicio {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('<%= raw large %>') center / cover fixed;
+      }
+    }
+  </style>
+<% end %>

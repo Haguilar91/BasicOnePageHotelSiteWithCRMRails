@@ -1,0 +1,66 @@
+<% scope = "room_types.#{@type}" %>
+<% content_for :title, t("#{scope}.title") %>
+<%= render "shared/site_styles" %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw room_type_json_ld(@type, @rooms) %></script>
+  <script type="application/ld+json"><%= raw breadcrumb_json_ld(t("#{scope}.name")) %></script>
+<% end %>
+
+<div class="bg-[var(--color-bg-primary)] text-[var(--color-text-on-primary)] pb-20 md:pb-0 min-h-screen">
+  <%= render "shared/site_nav" %>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+    <%= render "shared/breadcrumb", current: t("#{scope}.name") %>
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= t("#{scope}.heading") %></h1>
+    <p class="text-lg text-[var(--color-text-on-primary-80)] max-w-3xl mb-6"><%= t("#{scope}.intro") %></p>
+    <ul class="flex flex-wrap gap-3 mb-12 text-sm">
+      <li class="rounded-full bg-[var(--color-bg-secondary)] px-4 py-2"><i class="fas fa-user-group text-[var(--color-accent)] mr-2"></i><%= t("rooms.capacity", count: Room::TYPES.dig(@type, :max_guests)) %></li>
+      <li class="rounded-full bg-[var(--color-bg-secondary)] px-4 py-2"><i class="fas fa-square-parking text-[var(--color-accent)] mr-2"></i><%= t("rooms.free_parking") %></li>
+      <li class="rounded-full bg-[var(--color-bg-secondary)] px-4 py-2"><i class="fas fa-paw text-[var(--color-accent)] mr-2"></i><%= t("rooms.pets_welcome") %></li>
+    </ul>
+
+    <% @rooms.each_with_index do |room, index| %>
+      <section class="grid md:grid-cols-2 gap-8 bg-[var(--color-bg-secondary)] text-[var(--color-text-on-secondary)] rounded-2xl overflow-hidden shadow-xl mb-10">
+        <div class="relative h-72 md:h-full md:min-h-[24rem] overflow-hidden room-gallery" data-room-gallery data-room-name="<%= room.name %>" data-photos="<%= room_photo_urls(room).to_json %>">
+          <%= render "shared/room_gallery", room: room, eager: index.zero?, sizes: "(min-width: 768px) 50vw, 100vw" %>
+        </div>
+        <div class="p-6 md:py-8">
+          <h2 class="text-2xl font-semibold mb-2"><%= room.name %></h2>
+          <% if room.price.present? %>
+            <p class="text-xl text-[var(--color-accent)] font-semibold mb-4"><%= room.price %> <span class="text-sm font-normal text-[var(--color-text-muted)]"><%= t("rooms.per_night") %></span></p>
+          <% end %>
+          <p class="text-[var(--color-text-muted)] mb-4"><%= room.description %></p>
+          <ul class="text-sm space-y-2 mb-6">
+            <% room.feature_list.each do |feature| %>
+              <li><i class="fas fa-check text-[var(--color-accent)] mr-2"></i> <%= feature %></li>
+            <% end %>
+          </ul>
+          <% if room.booking_url.present? %>
+            <a href="<%= room.booking_url %>" target="_blank" rel="noopener" class="block text-center bg-[var(--color-accent)] text-[var(--color-text-on-accent)] font-semibold hover:brightness-90 py-3 rounded-lg transition"><i class="<%= room.booking_button_icon %> mr-2"></i><%= room.booking_button_label %></a>
+          <% else %>
+            <button type="button" data-book-modal-open data-book-room="<%= room.name %>" class="block w-full text-center bg-[var(--color-accent)] text-[var(--color-text-on-accent)] font-semibold hover:brightness-90 py-3 rounded-lg transition"><i class="fa-solid fa-calendar-check mr-2"></i><%= t("rooms.check_availability") %></button>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <h2 class="text-3xl font-bold mt-16 mb-4"><%= t("rooms.location_heading") %></h2>
+    <p class="text-[var(--color-text-on-primary-80)] max-w-3xl mb-4"><%= t("rooms.location_text") %></p>
+    <p class="mb-12"><%= link_to t("location_page.link"), location_path, class: "text-[var(--color-accent)] hover:underline" %></p>
+
+    <% others = Room.published_types - [ @type ] %>
+    <% if others.any? %>
+      <h2 class="text-3xl font-bold mb-4"><%= t("rooms.other_types") %></h2>
+      <ul class="flex flex-wrap gap-4">
+        <% others.each do |type| %>
+          <li><%= link_to t("room_types.#{type}.name"), room_type_path(Room::TYPES.dig(type, :slug)), class: "inline-block rounded-full border border-[var(--color-accent-40)] px-5 py-2 hover:text-[var(--color-accent)] transition" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </main>
+
+  <%= render "shared/site_footer" %>
+  <%= render "shared/room_gallery_modal" %>
+  <%= render "shared/booking_modal" %>
+</div>

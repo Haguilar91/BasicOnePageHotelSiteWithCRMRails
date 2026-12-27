@@ -1,0 +1,20 @@
+    <!-- Room Gallery Modal -->
+    <div id="room-gallery-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4" data-room-gallery-modal>
+        <button type="button" class="absolute top-5 right-5 md:top-6 md:right-6 w-11 h-11 rounded-full bg-white/10 text-white text-xl flex items-center justify-center hover:bg-white/20 transition" data-room-gallery-close aria-label="<%= t('gallery.close_gallery') %>">
+            <i class="fas fa-times"></i>
+        </button>
+        <button type="button" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white text-xl flex items-center justify-center hover:bg-white/20 transition" data-room-gallery-modal-prev aria-label="<%= t('gallery.previous_photo') %>">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button type="button" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white text-xl flex items-center justify-center hover:bg-white/20 transition" data-room-gallery-modal-next aria-label="<%= t('gallery.next_photo') %>">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="max-w-5xl w-full" data-room-gallery-modal-content>
+            <img src="" alt="" class="w-full max-h-[75vh] object-contain rounded-lg mx-auto" data-room-gallery-modal-image>
+            <div class="text-center mt-4 text-white/80">
+                <span class="font-serif text-lg" data-room-gallery-modal-title></span>
+                <span class="ml-2 text-sm text-white/50" data-room-gallery-modal-counter></span>
+            </div>
+        </div>
+    </div>

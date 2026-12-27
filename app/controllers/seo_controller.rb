@@ -34,6 +34,16 @@ class SeoController < ApplicationController
       { builder: ->(options) { announcements_url(**options) }, changefreq: "weekly", priority: "0.7" }
     ]
 
+    pages << { builder: ->(options) { location_url(**options) }, changefreq: "monthly", priority: "0.8" }
+    pages += Room.published_types.map do |type|
+      {
+        builder: ->(options) { room_type_url(Room::TYPES.dig(type, :slug), **options) },
+        changefreq: "weekly",
+        priority: "0.9",
+        lastmod: Room.of_type(type).maximum(:updated_at)
+      }
+    end
+
     pages += Announcement.where(active: true).order(:id).map do |announcement|
       {
         builder: ->(options) { announcement_url(announcement, **options) },

@@ -56,6 +56,12 @@ Rails.application.routes.draw do
     # exposed here.
     resources :announcements, only: [ :index, :show ]
 
+    # Same Spanish path in both languages (/habitaciones/doble and
+    # /en/habitaciones/doble): switch_locale_path only swaps the prefix.
+    get "habitaciones/:slug", to: "room_types#show", as: :room_type,
+      constraints: { slug: /sencilla|doble|familiar/ }
+    get "ubicacion", to: "pages#location", as: :location
+
     get "home/index"
     # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
     # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

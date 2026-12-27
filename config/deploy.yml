@@ -46,7 +46,10 @@ builder:
 # commented out for the launched, indexable site; uncomment them only while
 # testing on the *.hectoraguilar.dev domain (see DEPLOY.md).
 env:
-  clear: {}
+  clear:
+    # Google Analytics 4 measurement ID ("G-XXXXXXXXXX", public, not a
+    # secret). Empty turns off this tag; Tag Manager has its own GA4 tag.
+    GA_MEASUREMENT_ID: "G-0G1X7KXV97"
     # SITE_HOST: hotelmesondelbosque.hectoraguilar.dev
     # ALLOW_INDEXING: "false"
   secret:

@@ -33,6 +33,8 @@ services:
       # in only while the site is answering on its own domain, so a copy on
       # any other host stays unindexed by itself.
       - ALLOW_INDEXING=${ALLOW_INDEXING:-}
+      # Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Empty: tag off.
+      - GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID:-}
     restart: unless-stopped
 
 volumes:

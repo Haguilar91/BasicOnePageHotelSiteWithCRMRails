@@ -22,7 +22,10 @@ es:
     eyebrow: "Conoce Más"
     heading: "Galería del Hotel"
     tagline: "Un vistazo a nuestros espacios: lobby, terraza, jardines y áreas comunes."
-    room_photo_alt: "%{room} – foto %{number}"
+    room_photo_alt: "%{room} en hotel del centro histórico de Querétaro"
+    with_beds: "con %{beds}"
+    photo_position: "foto %{number} de %{total}"
+    hotel_photo_alt: "%{caption} – Hotel Mesón del Bosque, centro histórico de Querétaro"
 
   services:
     heading: "Servicios del Hotel en el Centro de Querétaro"
@@ -35,6 +38,10 @@ es:
   activities:
     eyebrow: "Actividades"
     google_maps_button: "Ver en Google Maps"
+    photo_alt:
+      restaurants: "%{title}, restaurante en Querétaro"
+      points_of_interest: "%{title}, lugar para visitar en Querétaro"
+      tours: "%{title}, tour en Querétaro"
     empty_state: "No hay elementos disponibles en esta categoría todavía. Añade actividades en Avo."
 
   location:
@@ -75,6 +82,72 @@ es:
     close: "Cerrar"
     email_subject: "Solicitud de Disponibilidad"
     message_template: "¡Hola! Soy {{guestName}}. Me gustaría consultar disponibilidad del {{checkin}} al {{checkout}} para {{guests}} huésped(es), habitación: {{roomType}}. Mi teléfono: {{contact}}."
+
+  breadcrumb:
+    label: "Ruta de navegación"
+
+  rooms:
+    details_link:
+      single: "Ver habitaciones sencillas"
+      double: "Ver habitaciones dobles"
+      family: "Ver habitaciones familiares"
+    capacity: "Hasta %{count} personas"
+    free_parking: "Estacionamiento gratis"
+    pets_welcome: "Se aceptan mascotas"
+    per_night: "por noche"
+    check_availability: "Consultar disponibilidad"
+    other_types: "Otras habitaciones"
+    location_heading: "En el centro histórico, con estacionamiento gratis"
+    location_text: "El hotel está en Allende Norte 82, a unos 7 minutos a pie del Teatro de la República. Puedes dejar el auto en el estacionamiento del hotel, sin costo, y recorrer el centro caminando."
+
+  room_types:
+    single:
+      name: "Habitación sencilla"
+      title: "Habitación sencilla en el centro de Querétaro"
+      heading: "Habitación sencilla en el centro histórico de Querétaro"
+      intro: "Con una cama matrimonial para 1 o 2 personas, es la opción más económica para viajar solo o en pareja, por trabajo o por gusto."
+      description: "Habitación sencilla para 1 o 2 personas en el centro de Querétaro. Baño privado, Wi-Fi y estacionamiento gratis. Consulta precios y fotos."
+    double:
+      name: "Habitación doble"
+      title: "Habitación doble en el centro de Querétaro"
+      heading: "Habitación doble en el centro histórico de Querétaro"
+      intro: "Con dos camas matrimoniales para 2, 3 o 4 personas, va bien para amigos, parejas que viajan juntas o familias pequeñas. El precio depende de cuántos se hospedan."
+      description: "Habitación doble con dos camas para 2 a 4 personas en el centro de Querétaro. Wi-Fi, mascotas y estacionamiento gratis. Consulta precios y fotos."
+    family:
+      name: "Habitación familiar"
+      title: "Habitación familiar en el centro de Querétaro"
+      heading: "Habitación familiar en el centro histórico de Querétaro"
+      intro: "Para 5 o 6 personas en una misma habitación, sin tener que repartir a la familia o al grupo en varios cuartos."
+      description: "Hotel familiar en el centro de Querétaro: habitación para 5 o 6 personas, con Wi-Fi y estacionamiento gratis. Consulta precios y fotos."
+
+  location_page:
+    name: "Ubicación"
+    link: "Ubicación, estacionamiento y qué hay cerca"
+    title: "Ubicación y estacionamiento en el centro de Querétaro"
+    heading: "Hotel en el centro de Querétaro, con estacionamiento"
+    intro: "Estamos en la calle Allende Norte, en el centro histórico. El Teatro de la República, el Jardín Zenea y la Plaza de Armas quedan a menos de 15 minutos a pie."
+    description: "Hotel con estacionamiento gratis en el centro de Querétaro. A pie: Teatro de la República, 7 min; Plaza de Armas, 13 min; Acueducto, 28 min."
+    map_title: "Mapa del hotel"
+    walking_heading: "Qué tan lejos queda caminando"
+    walking_note: "Tiempos aproximados desde la puerta del hotel."
+    walk: "%{minutes} min a pie (%{distance})"
+    directions: "Ver la ruta en Google Maps"
+    parking_heading: "Estacionamiento gratis dentro del hotel"
+    parking_text: "El estacionamiento es para huéspedes, está dentro de las instalaciones y funciona las 24 horas, sin costo adicional. Puedes dejar ahí el auto y moverte a pie por el centro."
+
+  landmarks:
+    teatro_republica:
+      name: "Teatro de la República"
+      description: "El teatro donde se promulgó la Constitución de 1917."
+    jardin_zenea:
+      name: "Jardín Zenea"
+      description: "La plaza principal del centro, junto al Templo de San Francisco."
+    plaza_armas:
+      name: "Plaza de Armas"
+      description: "Plaza colonial con cafés y restaurantes, frente al Palacio de Gobierno."
+    acueducto:
+      name: "Acueducto de Querétaro"
+      description: "Los 74 arcos del siglo XVIII, símbolo de la ciudad. La caminata es hasta el Mirador de los Arcos."
 
   footer:
     quick_links: "Enlaces Rápidos"

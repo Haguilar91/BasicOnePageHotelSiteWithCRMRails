@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_09_062449) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_100100) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -174,7 +174,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_09_062449) do
     t.string "name_legacy"
     t.integer "position"
     t.string "price_legacy"
+    t.string "room_type"
     t.datetime "updated_at", null: false
+    t.index ["room_type"], name: "index_rooms_on_room_type"
   end
 
   create_table "themes", force: :cascade do |t|

@@ -15,7 +15,46 @@ class Room < ApplicationRecord
     "booking" => { label: "Booking.com", icon: "fa-solid fa-hotel", default_button_name: "Reservar en Booking.com" }
   }.freeze
 
+  # Each type has a page of its own (see RoomTypesController). `match` is how a
+  # room is classified from its Spanish name when no type is chosen.
+  TYPES = {
+    "single" => { slug: "sencilla", label: "Sencilla", max_guests: 2, match: /sencill|individual/i },
+    "double" => { slug: "doble", label: "Doble", max_guests: 4, match: /doble/i },
+    "family" => { slug: "familiar", label: "Familiar", max_guests: 6, match: /familiar/i }
+  }.freeze
+
+  scope :of_type, ->(type) { where(room_type: type) }
+
+  before_validation { self.room_type = room_type.presence || inferred_type }
+
+  validates :room_type, inclusion: { in: TYPES.keys }, allow_nil: true
   validates :booking_platform, inclusion: { in: BOOKING_PLATFORMS.keys }
+
+  # The types that have at least one room, in page order. A type without rooms
+  # has no page, so it is left out of links and the sitemap.
+  def self.published_types
+    TYPES.keys & distinct.pluck(:room_type)
+  end
+
+  def inferred_type
+    spanish_name = Mobility.with_locale(:es) { name }.to_s
+    TYPES.find { |_, meta| spanish_name.match?(meta[:match]) }&.first
+  end
+
+  def type_slug = TYPES.dig(room_type, :slug)
+
+  def feature_list
+    features.to_s.split("\n").map(&:strip).reject(&:empty?)
+  end
+
+  # "2 camas matrimoniales", from the feature line that mentions the beds.
+  def beds = feature_list.find { |line| line.match?(/\b(camas?|beds?)\b/i) }&.downcase
+
+  # Room#price is free text ("$850", "Desde $1,200 / noche"); this is the
+  # first amount in it.
+  def price_amount
+    price.to_s[/\d[\d,]*(?:\.\d+)?/]&.delete(",")&.to_f
+  end
 
   def booking_button_icon
     platform_meta[:icon]
