@@ -8,6 +8,11 @@
 
 service: hotel_meson
 
+# Old versions kept on the server for `kamal rollback`; the rest are pruned
+# after each successful deploy. The default of 5 filled the droplet's 8.6 GB
+# disk until a new image could no longer be unpacked.
+retain_containers: 2
+
 # TODO: where the built image gets pushed/pulled from, e.g.
 #   your-docker-hub-user/hotel_meson
 #   ghcr.io/your-github-user/hotel_meson
