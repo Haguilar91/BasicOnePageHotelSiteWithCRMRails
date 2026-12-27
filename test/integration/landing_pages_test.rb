@@ -106,8 +106,13 @@ class LandingPagesTest < ActionDispatch::IntegrationTest
   test "structured data names one phone even when there are several lines" do
     PhoneNumber.create!(number: "+52 442 111 1111", whatsapp_active: true)
     PhoneNumber.create!(number: "+52 442 222 2222", call_active: true)
+    PhoneNumber.create!(number: "+52 442 333 3333")
 
     get root_path
+    # Guests still see every line in the contact section.
+    [ "+52 442 111 1111", "+52 442 222 2222", "+52 442 333 3333" ].each do |number|
+      assert_select "#contacto a[href^='tel:']", text: /#{Regexp.escape(number)}/
+    end
     data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
     assert_equal "+524422222222", data["telephone"]
   end

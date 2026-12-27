@@ -15,7 +15,7 @@ class Avo::Resources::PhoneNumber < Avo::BaseResource
       help: "Número que marca el botón \"Llamar ahora\". Es también el número principal que se publica en los datos para Google. Solo uno puede estar activo — al marcarlo aquí se desmarca en los demás."
     field :visible, as: :boolean,
       name: "Mostrar en la página",
-      help: "Si se lista en la sección de contacto del sitio. Para buscadores conviene mostrar un solo número: el de la línea de llamadas, que es el que se publica en Google."
+      help: "Si se lista en la sección de contacto del sitio. En los datos para Google solo se publica el de la línea de llamadas."
     field :position, as: :number, help: "Orden de aparición en la sección de contacto."
   end
 end
